@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Hymns – Ancient & Modern</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #4A90D9;
+    --sky-light: #87CEEB;
+    --sky-pale: #E8F4FD;
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --gold-pale: #FFF8E1;
+    --white: #FFFFFF;
+    --ivory: #FDFAF3;
+    --text-dark: #1A2332;
+    --text-mid: #3D5170;
+    --text-soft: #6B7FA3;
+    --shadow: rgba(74,144,217,0.18);
+    --shadow-gold: rgba(212,160,23,0.22);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: var(--ivory);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--gold-light);
+    box-shadow: 0 2px 20px var(--shadow);
+    padding: 0 20px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--sky), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white; box-shadow: 0 3px 10px var(--shadow);
+  }
+  .nav-logo .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--text-dark); line-height: 1.1;
+  }
+  .nav-logo .logo-sub { font-size: 0.65rem; color: var(--gold); letter-spacing: 1.5px; font-family: 'Lora', serif; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a {
+    padding: 8px 16px; border-radius: 30px;
+    font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600;
+    color: var(--text-mid); text-decoration: none; letter-spacing: 0.5px;
+    transition: all 0.25s; border: 1.5px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: linear-gradient(135deg, var(--sky-pale), var(--gold-pale));
+    color: var(--sky); border-color: var(--gold-light);
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--sky); border-radius: 2px; transition: 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: white; z-index: 999; padding: 16px;
+    border-bottom: 2px solid var(--gold-light);
+    box-shadow: 0 8px 24px var(--shadow);
+  }
+  .mobile-menu.open { display: flex; flex-direction: column; gap: 8px; }
+  .mobile-menu a {
+    padding: 12px 20px; border-radius: var(--radius-sm);
+    font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 600;
+    color: var(--text-dark); text-decoration: none;
+    background: var(--sky-pale); border: 1px solid var(--sky-light);
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; min-height: calc(100vh - 64px);
+    background: linear-gradient(160deg, #0a2a5e 0%, #1a4a8a 30%, #2d6eb5 55%, #4A90D9 75%, #87CEEB 100%);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .hero-clouds {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .cloud {
+    position: absolute; border-radius: 50px; background: rgba(255,255,255,0.15);
+    animation: floatCloud linear infinite;
+  }
+  .cloud:nth-child(1) { width: 180px; height: 60px; top: 18%; animation-duration: 22s; animation-delay: -4s; }
+  .cloud:nth-child(2) { width: 120px; height: 45px; top: 35%; animation-duration: 30s; animation-delay: -12s; }
+  .cloud:nth-child(3) { width: 220px; height: 70px; top: 55%; animation-duration: 26s; animation-delay: -8s; }
+  .cloud:nth-child(4) { width: 90px; height: 35px; top: 25%; animation-duration: 18s; animation-delay: -2s; }
+  @keyframes floatCloud { from { transform: translateX(-300px); } to { transform: translateX(110vw); } }
+  
+  .hero-rays {
+    position: absolute; top: -50px; left: 50%; transform: translateX(-50%);
+    width: 200%; height: 70%;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,220,80,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-church-silhouette {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 200px; pointer-events: none;
+    background: linear-gradient(to top, rgba(10,42,94,0.6) 0%, transparent 100%);
+  }
+  .church-svg {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(600px, 100%); opacity: 0.18;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 40px 20px 20px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 30px;
+    padding: 6px 18px; margin-bottom: 20px;
+    font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 2px;
+    color: var(--gold-light); text-transform: uppercase;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif; font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700; color: white; line-height: 1.15;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    margin-bottom: 12px;
+    animation: fadeDown 0.9s 0.1s ease both;
+  }
+  .hero-title span { color: var(--gold-light); }
+  .hero-subtitle {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(255,255,255,0.85); margin-bottom: 40px;
+    animation: fadeDown 1s 0.2s ease both;
+  }
+
+  /* Daily Hymn Card */
+  .daily-hymn-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 4px 16px var(--shadow-gold);
+    padding: 32px 28px;
+    max-width: 600px; width: 100%;
+    border: 2px solid rgba(212,160,23,0.3);
+    animation: fadeUp 1s 0.3s ease both;
+    position: relative; overflow: hidden;
+  }
+  .daily-hymn-card::before {
+    content: '✝'; position: absolute; top: -20px; right: 20px;
+    font-size: 80px; color: var(--gold-light); opacity: 0.12;
+    font-family: serif;
+  }
+  .daily-label {
+    font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .daily-label::before, .daily-label::after { content: '—'; opacity: 0.5; }
+  .daily-hymn-title {
+    font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 4vw, 1.9rem);
+    font-weight: 700; color: var(--text-dark); margin-bottom: 6px; line-height: 1.2;
+  }
+  .daily-hymn-author {
+    font-family: 'Lora', serif; font-style: italic;
+    color: var(--sky); font-size: 0.92rem; margin-bottom: 16px;
+  }
+  .daily-hymn-verse {
+    font-family: 'Lora', serif; font-size: 0.97rem;
+    color: var(--text-mid); line-height: 1.8;
+    border-left: 3px solid var(--gold-light); padding-left: 16px;
+    margin-bottom: 20px; font-style: italic;
+  }
+  .daily-hymn-meta {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .meta-tag {
+    background: var(--sky-pale); color: var(--sky);
+    border: 1px solid var(--sky-light); border-radius: 20px;
+    padding: 4px 12px; font-size: 0.78rem; font-family: 'Cinzel', serif;
+  }
+  .meta-tag.gold { background: var(--gold-pale); color: var(--gold); border-color: var(--gold-light); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--sky), #2d6eb5);
+    color: white; border: none; padding: 13px 28px; border-radius: 30px;
+    font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px var(--shadow);
+    transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px var(--shadow); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #b8860b);
+    color: white; border: none; padding: 13px 28px; border-radius: 30px;
+    font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px var(--shadow-gold);
+    transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 28px var(--shadow-gold); }
+
+  /* Scrolling ticker */
+  .hymn-ticker-section {
+    background: rgba(10,42,94,0.85); backdrop-filter: blur(8px);
+    border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    padding: 14px 0; overflow: hidden; position: relative; z-index: 2;
+  }
+  .ticker-label {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #1A2332; padding: 0 20px;
+    font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px; z-index: 3;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: flex; gap: 0;
+    animation: tickerScroll 60s linear infinite;
+    padding-left: 160px;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  .ticker-item {
+    white-space: nowrap; padding: 0 40px;
+    font-family: 'Lora', serif; font-style: italic; font-size: 0.9rem;
+    color: rgba(255,255,255,0.92); cursor: pointer; transition: color 0.2s;
+    border-right: 1px solid rgba(212,160,23,0.3);
+  }
+  .ticker-item:hover { color: var(--gold-light); }
+  .ticker-item span { color: var(--gold-light); font-style: normal; font-size: 0.8rem; }
+  @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ===== SECTIONS ===== */
+  .section { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700; color: var(--text-dark); text-align: center;
+    margin-bottom: 8px;
+  }
+  .section-title span { color: var(--sky); }
+  .section-subtitle {
+    text-align: center; font-family: 'Lora', serif; font-style: italic;
+    color: var(--text-soft); font-size: 1rem; margin-bottom: 40px;
+  }
+  .section-divider {
+    width: 80px; height: 3px; margin: 0 auto 40px;
+    background: linear-gradient(90deg, var(--sky), var(--gold));
+    border-radius: 3px;
+  }
+
+  /* ===== HYMN LIBRARY PAGE ===== */
+  .library-header {
+    background: linear-gradient(160deg, #0a2a5e, #2d6eb5 60%, #4A90D9);
+    padding: 80px 20px 50px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .library-header::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.15) 0%, transparent 70%);
+  }
+  .library-header h1 {
+    font-family: 'Cinzel', serif; font-size: clamp(2rem,5vw,3rem);
+    color: white; position: relative; z-index: 1; margin-bottom: 10px;
+  }
+  .library-header p {
+    color: rgba(255,255,255,0.8); font-style: italic;
+    position: relative; z-index: 1;
+  }
+
+  .library-controls {
+    background: white; padding: 20px;
+    box-shadow: 0 4px 20px var(--shadow);
+    position: sticky; top: 64px; z-index: 100;
+  }
+  .library-controls-inner { max-width: 1100px; margin: 0 auto; }
+  .search-bar-wrap {
+    position: relative; margin-bottom: 14px;
+  }
+  .search-bar-wrap input {
+    width: 100%; padding: 14px 20px 14px 50px;
+    border: 2px solid var(--sky-light); border-radius: 30px;
+    font-family: 'Lora', serif; font-size: 0.95rem; color: var(--text-dark);
+    background: var(--sky-pale); outline: none; transition: 0.25s;
+  }
+  .search-bar-wrap input:focus { border-color: var(--sky); background: white; box-shadow: 0 4px 16px var(--shadow); }
+  .search-bar-wrap .search-icon {
+    position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    color: var(--sky); font-size: 1.1rem;
+  }
+  .search-bar-wrap .clear-btn {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--text-soft); cursor: pointer; font-size: 1rem;
+    display: none;
+  }
+  .filter-row {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .filter-label { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--text-soft); letter-spacing: 1px; }
+  .filter-btn {
+    padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--sky-light);
+    font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--text-mid); background: white; cursor: pointer; transition: 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: linear-gradient(135deg, var(--sky), #2d6eb5);
+    color: white; border-color: var(--sky);
+  }
+  .view-toggle { margin-left: auto; display: flex; gap: 4px; }
+  .view-btn {
+    padding: 8px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--sky-light);
+    background: white; color: var(--text-soft); cursor: pointer; font-size: 1rem; transition: 0.2s;
+  }
+  .view-btn.active { background: var(--sky); color: white; border-color: var(--sky); }
+
+  .alpha-nav {
+    max-width: 1100px; margin: 0 auto; padding: 16px 20px 0;
+    display: flex; flex-wrap: wrap; gap: 4px;
+  }
+  .alpha-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1.5px solid var(--sky-light); background: white;
+    font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 700; color: var(--sky);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+  }
+  .alpha-btn:hover, .alpha-btn.active { background: var(--sky); color: white; border-color: var(--sky); }
+  .alpha-btn:disabled { opacity: 0.3; cursor: default; }
+
+  .hymn-grid {
+    max-width: 1100px; margin: 0 auto; padding: 24px 20px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+  }
+  .hymn-grid.list-view { grid-template-columns: 1fr; }
+  
+  .hymn-card {
+    background: white; border-radius: var(--radius);
+    border: 1.5px solid rgba(74,144,217,0.15);
+    box-shadow: 0 4px 16px var(--shadow);
+    padding: 22px; cursor: pointer; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .hymn-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--sky), var(--gold));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .hymn-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px var(--shadow); border-color: var(--sky-light); }
+  .hymn-card:hover::before { opacity: 1; }
+  .hymn-card-num { font-family: 'Cinzel', serif; font-size: 0.7rem; color: var(--gold); letter-spacing: 1.5px; margin-bottom: 6px; }
+  .hymn-card-title { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--text-dark); margin-bottom: 5px; line-height: 1.3; }
+  .hymn-card-author { font-family: 'Lora', serif; font-style: italic; font-size: 0.85rem; color: var(--sky); margin-bottom: 10px; }
+  .hymn-card-snippet { font-size: 0.85rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+  .hymn-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hymn-card-tag { background: var(--sky-pale); color: var(--sky); border-radius: 12px; padding: 2px 10px; font-size: 0.72rem; font-family: 'Cinzel', serif; }
+  
+  .list-view .hymn-card { display: flex; align-items: center; gap: 20px; padding: 16px 22px; }
+  .list-view .hymn-card-snippet { display: none; }
+  .list-view .hymn-card-info { flex: 1; }
+  .list-view .hymn-card-num { margin-bottom: 0; }
+  
+  .alpha-section-title {
+    max-width: 1100px; margin: 24px auto 0; padding: 0 20px;
+    font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700;
+    color: var(--sky); border-bottom: 2px solid var(--gold-light); padding-bottom: 8px;
+  }
+
+  .no-results {
+    text-align: center; padding: 60px 20px;
+    color: var(--text-soft); font-style: italic; font-size: 1.1rem;
+  }
+
+  /* ===== HYMN MODAL ===== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(10,42,94,0.75); backdrop-filter: blur(8px);
+    align-items: flex-start; justify-content: center;
+    padding: 20px; overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.3s ease; }
+  .modal {
+    background: var(--ivory); border-radius: 24px;
+    max-width: 750px; width: 100%;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    overflow: hidden; margin: auto;
+    animation: modalUp 0.35s ease both;
+  }
+  .modal-header {
+    background: linear-gradient(135deg, #0a2a5e, #2d6eb5, #4A90D9);
+    padding: 36px 32px 28px; position: relative; overflow: hidden;
+  }
+  .modal-header::after {
+    content: '✝'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    font-size: 100px; color: rgba(255,255,255,0.08); font-family: serif;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(255,255,255,0.2); border: none; color: white;
+    width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: 0.2s; z-index: 1;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.35); }
+  .modal-hymn-num { color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 8px; }
+  .modal-hymn-title { font-family: 'Cinzel', serif; font-size: clamp(1.5rem,4vw,2.1rem); font-weight: 700; color: white; margin-bottom: 8px; line-height: 1.2; }
+  .modal-hymn-author { font-family: 'Lora', serif; font-style: italic; color: rgba(255,255,255,0.85); font-size: 0.97rem; margin-bottom: 14px; }
+  .modal-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .modal-meta-tag {
+    background: rgba(255,255,255,0.18); color: white;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 20px;
+    padding: 4px 14px; font-size: 0.77rem; font-family: 'Cinzel', serif;
+  }
+  .modal-body { padding: 28px 32px; }
+  .modal-section { margin-bottom: 28px; }
+  .modal-section-label {
+    font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .modal-section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-light), transparent); }
+  .historical-bg { font-size: 0.92rem; color: var(--text-mid); line-height: 1.8; }
+  .year-written { color: var(--sky); font-weight: bold; font-style: italic; }
+
+  .lyrics-container { }
+  .verse-block { margin-bottom: 20px; }
+  .verse-label { font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 700; color: var(--sky); letter-spacing: 1px; margin-bottom: 8px; }
+  .verse-text { font-family: 'Lora', serif; line-height: 2; color: var(--text-dark); font-size: 0.95rem; white-space: pre-line; }
+  .chorus-block { margin-bottom: 20px; background: var(--sky-pale); border-left: 4px solid var(--sky); border-radius: 0 12px 12px 0; padding: 16px 20px; }
+  .chorus-label { font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 700; color: var(--sky); letter-spacing: 1px; margin-bottom: 8px; }
+  .chorus-text { font-family: 'Lora', serif; font-style: italic; line-height: 2; color: var(--text-dark); font-size: 0.95rem; white-space: pre-line; }
+
+  .reflection-box {
+    background: var(--gold-pale); border: 1.5px solid var(--gold-light);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .reflection-text { font-family: 'Lora', serif; font-style: italic; line-height: 1.9; color: var(--text-mid); font-size: 0.95rem; }
+
+  .scripture-list { list-style: none; }
+  .scripture-list li {
+    padding: 10px 16px; margin-bottom: 8px;
+    background: var(--sky-pale); border-radius: var(--radius-sm);
+    font-family: 'Lora', serif; font-size: 0.9rem;
+    color: var(--text-mid); border-left: 3px solid var(--sky);
+  }
+  .scripture-ref { font-family: 'Cinzel', serif; font-weight: 700; color: var(--sky); }
+
+  .audio-bar {
+    background: linear-gradient(135deg, var(--sky-pale), var(--gold-pale));
+    border-top: 1px solid var(--gold-light); padding: 16px 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .audio-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky), #2d6eb5);
+    border: none; color: white; font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px var(--shadow); transition: 0.2s;
+  }
+  .audio-btn:hover { transform: scale(1.08); }
+  .audio-info { flex: 1; }
+  .audio-title { font-family: 'Cinzel', serif; font-size: 0.82rem; color: var(--text-dark); font-weight: 700; }
+  .audio-note { font-size: 0.75rem; color: var(--text-soft); font-style: italic; }
+  .audio-progress { flex: 2; height: 6px; background: rgba(74,144,217,0.2); border-radius: 3px; overflow: hidden; }
+  .audio-progress-bar { height: 100%; background: linear-gradient(90deg, var(--sky), var(--gold)); border-radius: 3px; width: 0%; transition: width 0.5s; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: linear-gradient(160deg, #0a2a5e, #1a3a6e);
+    color: rgba(255,255,255,0.8); padding: 50px 20px 20px;
+    border-top: 3px solid var(--gold);
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 36px; }
+  .footer-col h3 { font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700; color: var(--gold-light); letter-spacing: 1.5px; margin-bottom: 14px; }
+  .footer-col p, .footer-col a { font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.7); text-decoration: none; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 6px; }
+  .footer-logo { font-family: 'Cinzel', serif; font-size: 1.3rem; color: white; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  .footer-verse { font-style: italic; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+  .footer-contact-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.88rem; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+    text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.45);
+  }
+  .footer-bottom span { color: var(--gold-light); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modalUp { from { opacity: 0; transform: scale(0.94) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 20px 16px 16px; }
+    .daily-hymn-card { padding: 22px 18px; }
+    .modal-body { padding: 20px 20px; }
+    .modal-header { padding: 28px 20px 20px; }
+    .audio-bar { padding: 14px 20px; }
+    .library-controls { padding: 14px 16px; }
+    .audio-progress { display: none; }
+    .hymn-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .filter-row { gap: 6px; }
+    .alpha-nav { padding: 12px 16px 0; gap: 3px; }
+    .alpha-btn { width: 28px; height: 28px; font-size: 0.72rem; }
+  }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #0a2a5e, #2d6eb5);
+    color: white; padding: 12px 24px; border-radius: 30px;
+    font-family: 'Cinzel', serif; font-size: 0.85rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 9999;
+    opacity: 0; transition: all 0.4s; pointer-events: none;
+    border: 1px solid var(--gold);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .scroll-top {
+    position: fixed; bottom: 30px; right: 20px; z-index: 500;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky), #2d6eb5);
+    border: none; color: white; font-size: 1.1rem; cursor: pointer;
+    box-shadow: 0 4px 14px var(--shadow); display: none; align-items: center; justify-content: center;
+    transition: 0.2s;
+  }
+  .scroll-top.visible { display: flex; }
+  .scroll-top:hover { transform: translateY(-3px); }
+
+  .stats-row {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    padding: 28px 20px;
+    background: linear-gradient(135deg, var(--sky-pale), var(--gold-pale));
+    border-top: 2px solid var(--gold-light); border-bottom: 2px solid var(--sky-light);
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700; color: var(--sky); }
+  .stat-label { font-size: 0.78rem; color: var(--text-soft); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    <div class="logo-icon">✝</div>
+    <div>
+      <div class="logo-text">Daily Hymns</div>
+      <div class="logo-sub">Ancient &amp; Modern</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" class="active" id="nav-home" onclick="showPage('home'); setActive(this)">Home</a>
+    <a href="#" id="nav-library" onclick="showPage('library'); setActive(this)">Hymn Library</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home'); toggleMenu()">🏠 Home</a>
+  <a href="#" onclick="showPage('library'); toggleMenu()">📖 Hymn Library</a>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-clouds">
+      <div class="cloud"></div><div class="cloud"></div>
+      <div class="cloud"></div><div class="cloud"></div>
+    </div>
+    <div class="hero-rays"></div>
+    <svg class="church-svg" viewBox="0 0 600 200" fill="white">
+      <rect x="230" y="60" width="140" height="140"/>
+      <polygon points="300,0 220,70 380,70"/>
+      <rect x="270" y="100" width="60" height="100"/>
+      <rect x="235" y="75" width="40" height="50"/>
+      <rect x="325" y="75" width="40" height="50"/>
+      <rect x="292" y="20" width="16" height="50"/>
+      <rect x="278" y="34" width="44" height="16"/>
+    </svg>
+    <div class="hero-church-silhouette"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Daily Devotion ✦</div>
+      <h1 class="hero-title">Lift Your Voice<br>in <span>Sacred Song</span></h1>
+      <p class="hero-subtitle">"Let the word of Christ dwell in you richly… singing psalms, hymns, and spiritual songs" — Col. 3:16</p>
+      <div class="daily-hymn-card" id="dailyHymnCard">
+        <div class="daily-label">Hymn of the Day</div>
+        <div class="daily-hymn-title" id="dh-title">Loading…</div>
+        <div class="daily-hymn-author" id="dh-author"></div>
+        <div class="daily-hymn-verse" id="dh-verse"></div>
+        <div class="daily-hymn-meta">
+          <span class="meta-tag" id="dh-year"></span>
+          <span class="meta-tag gold" id="dh-cat"></span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="openDailyHymn()">📖 Read Full Hymn</button>
+          <button class="btn-gold" onclick="playTone()">♪ Hum Melody</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="hymn-ticker-section">
+    <div class="ticker-label">🎵 Browse Hymns</div>
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num" id="statTotal">100+</div><div class="stat-label">Sacred Hymns</div></div>
+    <div class="stat-item"><div class="stat-num">26</div><div class="stat-label">Letters A–Z</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Categories</div></div>
+    <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Daily Blessings</div></div>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <div class="section">
+    <h2 class="section-title">Songs of <span>Heaven</span></h2>
+    <p class="section-subtitle">Ancient hymns woven into the fabric of Christian worship</p>
+    <div class="section-divider"></div>
+    <p style="text-align:center;max-width:680px;margin:0 auto;font-size:0.97rem;color:var(--text-mid);line-height:1.9;">
+      Welcome to Daily Hymns — a sanctuary of sacred song. Our collection brings together the greatest hymns of the Christian tradition,
+      from ancient doxologies to modern anthems of praise. Each hymn includes full lyrics, historical background,
+      a devotional reflection, and scripture references to enrich your daily walk with God.
+    </p>
+    <div style="text-align:center;margin-top:32px;">
+      <button class="btn-primary" onclick="showPage('library'); setActive(document.getElementById('nav-library'))">
+        🎵 Explore All Hymns
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">✝ Daily Hymns</div>
+          <p>A collection of ancient and modern Christian hymns for daily worship, devotion and spiritual nourishment.</p>
+          <p class="footer-verse" style="margin-top:12px;">"Sing praises to God, sing praises!" — Psalm 47:6</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('library')">Hymn Library</a></li>
+            <li><a href="#" onclick="showHymnOfDay()">Today's Hymn</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul>
+            <li><a href="#" onclick="showPage('library');filterCategory('Worship')">Worship</a></li>
+            <li><a href="#" onclick="showPage('library');filterCategory('Praise')">Praise</a></li>
+            <li><a href="#" onclick="showPage('library');filterCategory('Thanksgiving')">Thanksgiving</a></li>
+            <li><a href="#" onclick="showPage('library');filterCategory('Devotional')">Devotional</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <div class="footer-contact-item">📞 <a href="tel:+2347038445073">+234 703 844 5073</a></div>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:8px;">For inquiries, song suggestions, or devotional partnerships, reach out anytime.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Daily Hymns — Ancient &amp; Modern | Made with ✝ for the glory of <span>God</span></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== LIBRARY PAGE ===== -->
+<div class="page" id="page-library">
+  <div class="library-header">
+    <h1>Hymn Library</h1>
+    <p>All hymns arranged alphabetically — Ancient &amp; Modern</p>
+  </div>
+  <div class="library-controls">
+    <div class="library-controls-inner">
+      <div class="search-bar-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search hymns by title, author…" oninput="filterHymns()">
+        <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Category:</span>
+        <button class="filter-btn active" onclick="filterCategory('All',this)">All</button>
+        <button class="filter-btn" onclick="filterCategory('Worship',this)">Worship</button>
+        <button class="filter-btn" onclick="filterCategory('Praise',this)">Praise</button>
+        <button class="filter-btn" onclick="filterCategory('Thanksgiving',this)">Thanksgiving</button>
+        <button class="filter-btn" onclick="filterCategory('Devotional',this)">Devotional</button>
+        <div class="view-toggle">
+          <button class="view-btn active" id="btnGrid" onclick="setView('grid')" title="Grid View">⊞</button>
+          <button class="view-btn" id="btnList" onclick="setView('list')" title="List View">☰</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="alpha-nav" id="alphaNav"></div>
+  <div class="hymn-grid" id="hymnGrid"></div>
+  <footer>
+    <div class="footer-inner">
+      <div style="text-align:center;padding:10px 0;">
+        <div class="footer-logo" style="justify-content:center;">✝ Daily Hymns</div>
+        <p style="color:rgba(255,255,255,0.6);font-style:italic;font-size:0.88rem;">Contact: <a href="tel:+2347038445073" style="color:var(--gold-light);">+234 703 844 5073</a></p>
+      </div>
+      <div class="footer-bottom" style="margin-top:20px;">
+        <p>© 2025 Daily Hymns — Ancient &amp; Modern | Made for the glory of <span>God</span></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- HYMN MODAL -->
+<div class="modal-overlay" id="hymnModal">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-hymn-num" id="m-num"></div>
+      <div class="modal-hymn-title" id="m-title"></div>
+      <div class="modal-hymn-author" id="m-author"></div>
+      <div class="modal-meta" id="m-meta"></div>
+    </div>
+    <div class="audio-bar">
+      <button class="audio-btn" onclick="playTone()" title="Play melody">▶</button>
+      <div class="audio-info">
+        <div class="audio-title" id="m-audio-title">Hymn Melody</div>
+        <div class="audio-note">Tap ▶ to hum the melody</div>
+      </div>
+      <div class="audio-progress"><div class="audio-progress-bar" id="audioBar"></div></div>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== HYMN DATA =====================
+const HYMNS = [
+  {
+    id:1, title:"Abide With Me", author:"Henry F. Lyte", year:1847, category:"Devotional",
+    snippet:"Fast falls the eventide; the darkness deepens…",
+    historical:"Written by Henry Lyte in 1847 as he faced his final illness, this beloved evening hymn reflects on God's presence amid life's fleeting nature. It was reportedly written the same day Lyte preached his last sermon. The hymn gained worldwide recognition when it was played at royal weddings and before major sporting events.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Abide with me; fast falls the eventide;\nThe darkness deepens; Lord, with me abide;\nWhen other helpers fail and comforts flee,\nHelp of the helpless, oh, abide with me."},
+      {type:"verse",label:"Verse 2",text:"Swift to its close ebbs out life's little day;\nEarth's joys grow dim, its glories pass away;\nChange and decay in all around I see;\nO Thou who changest not, abide with me."},
+      {type:"verse",label:"Verse 3",text:"I need Thy presence every passing hour;\nWhat but Thy grace can foil the tempter's power?\nWho like Thyself my guide and stay can be?\nThrough cloud and sunshine, Lord, abide with me."},
+      {type:"chorus",label:"Refrain",text:"Abide with me, abide with me,\nO Lord, abide with me."},
+      {type:"verse",label:"Verse 4",text:"I fear no foe with Thee at hand to bless;\nIlls have no weight, and tears no bitterness;\nWhere is death's sting? Where, grave, thy victory?\nI triumph still, if Thou abide with me."},
+      {type:"verse",label:"Verse 5",text:"Hold Thou Thy cross before my closing eyes;\nShine through the gloom and point me to the skies;\nHeaven's morning breaks, and earth's vain shadows flee;\nIn life, in death, O Lord, abide with me."}
+    ],
+    reflection:"Lyte's cry 'Abide with me' is the deepest prayer of every human heart — the longing for an unchanging Presence amid constant change. When life's certainties crumble, Christ alone is the anchor. Let this hymn remind you that you never walk alone.",
+    scriptures:[
+      {ref:"Luke 24:29", text:"'Stay with us, for it is nearly evening; the day is almost over.'"},
+      {ref:"Hebrews 13:5", text:"'Never will I leave you; never will I forsake you.'"},
+      {ref:"Psalm 23:4", text:"'Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me.'"}
+    ]
+  },
+  {
+    id:2, title:"All Creatures of Our God and King", author:"St. Francis of Assisi / William H. Draper", year:1225, category:"Praise",
+    snippet:"All creatures of our God and King, lift up your voice and with us sing…",
+    historical:"Originally written in 1225 by St. Francis of Assisi as 'Canticle of the Sun', this hymn celebrates all creation praising the Creator. It was translated and adapted into English by William H. Draper in 1919. The hymn is among the oldest Christian hymns still in regular use today.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"All creatures of our God and King,\nLift up your voice and with us sing,\nAlleluia! Alleluia!\nThou burning sun with golden beam,\nThou silver moon with softer gleam!"},
+      {type:"chorus",label:"Chorus",text:"O praise Him! O praise Him!\nAlleluia! Alleluia! Alleluia!"},
+      {type:"verse",label:"Verse 2",text:"Thou rushing wind that art so strong,\nYe clouds that sail in heav'n along,\nO praise Him! Alleluia!\nThou rising morn, in praise rejoice,\nYe lights of evening, find a voice!"},
+      {type:"verse",label:"Verse 3",text:"And all ye men of tender heart,\nForgiving others, take your part,\nO sing ye! Alleluia!\nYe who long pain and sorrow bear,\nPraise God and on Him cast your care!"},
+      {type:"verse",label:"Verse 4",text:"Let all things their Creator bless,\nAnd worship Him in humbleness,\nO praise Him! Alleluia!\nPraise, praise the Father, praise the Son,\nAnd praise the Spirit, Three in One!"}
+    ],
+    reflection:"Creation itself is an act of worship. Every sunrise, every ocean wave, every bird's song is a doxology to the Maker. When we join our voices with all creation, we participate in the eternal chorus of praise that has resounded since the first morning.",
+    scriptures:[
+      {ref:"Psalm 148:1-4", text:"'Praise the Lord from the heavens; praise Him in the heights above. Praise Him, all His angels…'"},
+      {ref:"Revelation 5:13", text:"'Then I heard every creature in heaven and on earth… singing: To Him who sits on the throne and to the Lamb be praise…'"}
+    ]
+  },
+  {
+    id:3, title:"Amazing Grace", author:"John Newton", year:1779, category:"Worship",
+    snippet:"Amazing grace! How sweet the sound that saved a wretch like me…",
+    historical:"John Newton, a former slave trader transformed by God's grace, wrote this hymn in 1772 and it was published in 1779. It stands as one of the most recognized songs in the English-speaking world. Newton's dramatic conversion gave this hymn its raw authenticity — it is truly the testimony of a man who experienced profound redemption.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Amazing grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found;\nWas blind, but now I see."},
+      {type:"verse",label:"Verse 2",text:"'Twas grace that taught my heart to fear,\nAnd grace my fears relieved;\nHow precious did that grace appear\nThe hour I first believed."},
+      {type:"verse",label:"Verse 3",text:"Through many dangers, toils, and snares,\nI have already come;\n'Tis grace hath brought me safe thus far,\nAnd grace will lead me home."},
+      {type:"verse",label:"Verse 4",text:"The Lord has promised good to me,\nHis Word my hope secures;\nHe will my Shield and Portion be,\nAs long as life endures."},
+      {type:"verse",label:"Verse 5",text:"Yea, when this flesh and heart shall fail,\nAnd mortal life shall cease,\nI shall possess, within the veil,\nA life of joy and peace."},
+      {type:"verse",label:"Verse 6",text:"When we've been there ten thousand years,\nBright shining as the sun,\nWe've no less days to sing God's praise\nThan when we'd first begun."}
+    ],
+    reflection:"Grace is not just a doctrine — it is the story of every redeemed soul. Like Newton, we were all lost before God's love found us. The beauty of Amazing Grace is that no one is beyond its reach. Have you received this amazing grace today?",
+    scriptures:[
+      {ref:"Ephesians 2:8-9", text:"'For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God.'"},
+      {ref:"Romans 5:8", text:"'But God demonstrates His own love for us in this: While we were still sinners, Christ died for us.'"},
+      {ref:"Luke 15:24", text:"'For this son of mine was dead and is alive again; he was lost and is found.'"}
+    ]
+  },
+  {
+    id:4, title:"And Can It Be?", author:"Charles Wesley", year:1738, category:"Worship",
+    snippet:"And can it be that I should gain an interest in the Savior's blood?",
+    historical:"Written by Charles Wesley in 1738, the same year of his conversion, this hymn captures the overwhelming wonder of salvation. It is considered one of Wesley's finest works and a cornerstone of Methodist hymnody. The theology is rich and the emotional depth reflects the profound change Wesley experienced at Aldersgate Street.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"And can it be that I should gain\nAn interest in the Savior's blood?\nDied He for me, who caused His pain—\nFor me, who Him to death pursued?\nAmazing love! How can it be,\nThat Thou, my God, shouldst die for me?"},
+      {type:"chorus",label:"Chorus",text:"Amazing love! How can it be,\nThat Thou, my God, shouldst die for me?"},
+      {type:"verse",label:"Verse 2",text:"He left His Father's throne above\n(So free, so infinite His grace!),\nEmptied Himself of all but love,\nAnd bled for Adam's helpless race;\n'Tis mercy all, immense and free,\nFor O my God, it found out me!"},
+      {type:"verse",label:"Verse 3",text:"Long my imprisoned spirit lay,\nFast bound in sin and nature's night;\nThine eye diffused a quickening ray;\nI woke, the dungeon flamed with light;\nMy chains fell off, my heart was free,\nI rose, went forth, and followed Thee."},
+      {type:"verse",label:"Verse 4",text:"No condemnation now I dread;\nJesus, and all in Him, is mine;\nAlive in Him, my living Head,\nAnd clothed in righteousness divine,\nBold I approach the eternal throne,\nAnd claim the crown, through Christ my own."}
+    ],
+    reflection:"Wesley asks the question every saved soul must wrestle with: How could God love someone like me? The answer defies logic and overwhelms reason — it is pure, unmerited grace. When you feel unworthy, let this hymn remind you that you are exactly the one Christ came to save.",
+    scriptures:[
+      {ref:"Romans 8:1", text:"'Therefore, there is now no condemnation for those who are in Christ Jesus.'"},
+      {ref:"John 3:16", text:"'For God so loved the world that He gave His one and only Son, that whoever believes in Him shall not perish but have eternal life.'"}
+    ]
+  },
+  {
+    id:5, title:"Be Thou My Vision", author:"Dallan Forgaill (tr. Mary Byrne)", year:700, category:"Devotional",
+    snippet:"Be Thou my vision, O Lord of my heart; naught be all else to me…",
+    historical:"This ancient Irish hymn dates back to the 8th century and is attributed to Dallan Forgaill. It was translated from Old Irish into English by Mary E. Byrne in 1905 and versified by Eleanor Hull in 1912. The hymn reflects the Celtic Christian tradition of total consecration to God.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Be Thou my vision, O Lord of my heart;\nNaught be all else to me, save that Thou art;\nThou my best thought, by day or by night,\nWaking or sleeping, Thy presence my light."},
+      {type:"verse",label:"Verse 2",text:"Be Thou my wisdom, and Thou my true Word;\nI ever with Thee and Thou with me, Lord;\nThou my great Father, I Thy true son,\nThou in me dwelling, and I with Thee one."},
+      {type:"verse",label:"Verse 3",text:"Be Thou my battle shield, sword for the fight;\nBe Thou my dignity, Thou my delight,\nThou my soul's shelter, Thou my high tower;\nRaise Thou me heavenward, O Power of my power."},
+      {type:"verse",label:"Verse 4",text:"Riches I heed not, nor man's empty praise,\nThou mine inheritance, now and always;\nThou and Thou only, first in my heart,\nHigh King of heaven, my treasure Thou art."},
+      {type:"verse",label:"Verse 5",text:"High King of heaven, my victory won,\nMay I reach heaven's joys, O bright heaven's sun!\nHeart of my own heart, whatever befall,\nStill be my vision, O Ruler of all."}
+    ],
+    reflection:"In a world of endless distractions, this ancient prayer asks God to be our one, undivided focus. What is your vision today — career, comfort, or Christ? May we echo the Celtic Christians who prayed that God alone would fill every corner of their sight.",
+    scriptures:[
+      {ref:"Matthew 6:33", text:"'But seek first His kingdom and His righteousness, and all these things will be given to you as well.'"},
+      {ref:"Philippians 3:8", text:"'I consider everything a loss because of the surpassing worth of knowing Christ Jesus my Lord.'"}
+    ]
+  },
+  {
+    id:6, title:"Blessed Assurance", author:"Fanny Crosby", year:1873, category:"Worship",
+    snippet:"Blessed assurance, Jesus is mine! O what a foretaste of glory divine!",
+    historical:"Written by blind hymn writer Fanny Crosby in 1873, with music by Phoebe Palmer Knapp, this hymn expresses the believer's confident joy in salvation. Fanny Crosby reportedly wrote over 8,000 hymns during her lifetime. When Knapp played the tune for her, Fanny exclaimed, 'Blessed assurance, Jesus is mine!' — and the hymn was born.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Blessed assurance, Jesus is mine!\nO what a foretaste of glory divine!\nHeir of salvation, purchase of God,\nBorn of His Spirit, washed in His blood."},
+      {type:"chorus",label:"Chorus",text:"This is my story, this is my song,\nPraising my Savior all the day long;\nThis is my story, this is my song,\nPraising my Savior all the day long."},
+      {type:"verse",label:"Verse 2",text:"Perfect submission, perfect delight,\nVisions of rapture now burst on my sight;\nAngels descending bring from above\nEchoes of mercy, whispers of love."},
+      {type:"verse",label:"Verse 3",text:"Perfect submission, all is at rest,\nI in my Savior am happy and blest,\nWatching and waiting, looking above,\nFilled with His goodness, lost in His love."}
+    ],
+    reflection:"Fanny Crosby never saw the sunrise, yet she saw Jesus more clearly than most sighted people. True assurance is not based on feelings or circumstances but on the finished work of Christ. 'This is my story, this is my song' — what is your story today?",
+    scriptures:[
+      {ref:"1 John 5:13", text:"'I write these things to you who believe in the name of the Son of God so that you may know that you have eternal life.'"},
+      {ref:"Romans 8:16", text:"'The Spirit himself testifies with our spirit that we are God's children.'"}
+    ]
+  },
+  {
+    id:7, title:"Come, Thou Fount of Every Blessing", author:"Robert Robinson", year:1757, category:"Praise",
+    snippet:"Come, Thou Fount of every blessing, tune my heart to sing Thy grace…",
+    historical:"Robert Robinson wrote this hymn in 1757 at the age of 22, having been converted under the preaching of George Whitefield. Ironically, Robinson later wandered from the faith, and tradition holds that he was once on a stagecoach where a fellow passenger was humming this very hymn — reminding him of his spiritual drift. The hymn captures both gratitude and the honest struggle of discipleship.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Come, Thou Fount of every blessing,\nTune my heart to sing Thy grace;\nStreams of mercy, never ceasing,\nCall for songs of loudest praise.\nTeach me some melodious sonnet,\nSung by flaming tongues above;\nPraise the mount! I'm fixed upon it,\nMount of Thy redeeming love."},
+      {type:"verse",label:"Verse 2",text:"Here I raise my Ebenezer;\nHither by Thy help I'm come;\nAnd I hope, by Thy good pleasure,\nSafely to arrive at home.\nJesus sought me when a stranger,\nWandering from the fold of God;\nHe, to rescue me from danger,\nInterposed His precious blood."},
+      {type:"verse",label:"Verse 3",text:"O to grace how great a debtor\nDaily I'm constrained to be!\nLet Thy goodness, like a fetter,\nBind my wandering heart to Thee.\nProne to wander, Lord, I feel it,\nProne to leave the God I love;\nHere's my heart, O take and seal it;\nSeal it for Thy courts above."}
+    ],
+    reflection:"'Prone to wander, Lord, I feel it' — perhaps the most honest line in all of hymnody. The Christian life is not one of sinless perfection but of constant returning. Every day we raise our Ebenezer, our stone of remembrance, saying: thus far the Lord has helped us.",
+    scriptures:[
+      {ref:"1 Samuel 7:12", text:"'Then Samuel took a stone… and named it Ebenezer, saying, Thus far the Lord has helped us.'"},
+      {ref:"Psalm 103:2", text:"'Praise the Lord, my soul, and forget not all His benefits.'"}
+    ]
+  },
+  {
+    id:8, title:"Crown Him with Many Crowns", author:"Matthew Bridges / Godfrey Thring", year:1851, category:"Worship",
+    snippet:"Crown Him with many crowns, the Lamb upon His throne…",
+    historical:"Written by Matthew Bridges in 1851 and later expanded by Godfrey Thring in 1874, this majestic hymn proclaims the multi-faceted kingship of Christ. The original was inspired by Revelation 19:12. It remains one of the most triumphant coronation hymns ever written, regularly sung at state occasions and royal celebrations.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Crown Him with many crowns,\nThe Lamb upon His throne.\nHark! How the heavenly anthem drowns\nAll music but its own.\nAwake, my soul, and sing\nOf Him who died for thee,\nAnd hail Him as thy matchless King\nThrough all eternity."},
+      {type:"verse",label:"Verse 2",text:"Crown Him the Lord of life,\nWho triumphed o'er the grave,\nAnd rose victorious in the strife\nFor those He came to save.\nHis glories now we sing,\nWho died, and rose on high,\nWho died, eternal life to bring,\nAnd lives that death may die."},
+      {type:"verse",label:"Verse 3",text:"Crown Him the Lord of love,\nBehold His hands and side,\nThose wounds, yet visible above,\nIn beauty glorified.\nNo angel in the sky\nCan fully bear that sight,\nBut downward bends his burning eye\nAt mysteries so bright."},
+      {type:"verse",label:"Verse 4",text:"Crown Him the Lord of years,\nThe Potentate of time,\nCreator of the rolling spheres,\nIneffably sublime.\nAll hail, Redeemer, hail!\nFor Thou hast died for me;\nThy praise and glory shall not fail\nThroughout eternity."}
+    ],
+    reflection:"Every title ascribed to Christ in this hymn reveals another facet of His infinite glory. He is Lord of life, Lord of love, Lord of years. In a world that crowns celebrities and power, we are called to crown Jesus above all. What throne does He hold in your heart?",
+    scriptures:[
+      {ref:"Revelation 19:12", text:"'His eyes are like blazing fire, and on His head are many crowns.'"},
+      {ref:"Philippians 2:9-11", text:"'Therefore God exalted Him to the highest place and gave Him the name that is above every name.'"}
+    ]
+  },
+  {
+    id:9, title:"Doxology (Praise God from Whom All Blessings Flow)", author:"Thomas Ken", year:1674, category:"Thanksgiving",
+    snippet:"Praise God, from whom all blessings flow; Praise Him, all creatures here below…",
+    historical:"Written by Thomas Ken in 1674 as the closing verse of his morning, evening, and midnight hymns for Winchester College students, this short doxology became the most commonly sung Christian text in the English language. The four lines summarize the entire Trinitarian faith and have been sung at the close of worship services for over 350 years.",
+    lyrics:[
+      {type:"verse",label:"Doxology",text:"Praise God, from whom all blessings flow;\nPraise Him, all creatures here below;\nPraise Him above, ye heavenly host;\nPraise Father, Son, and Holy Ghost.\nAmen."}
+    ],
+    reflection:"Four lines. Twenty-four words. And yet this brief doxology has accompanied more Christian worship than almost any other text. It reminds us that all blessings — every breath, every meal, every moment of joy — flow from one source: God. Let us praise Him.",
+    scriptures:[
+      {ref:"James 1:17", text:"'Every good and perfect gift is from above, coming down from the Father of the heavenly lights.'"},
+      {ref:"Psalm 103:1", text:"'Praise the Lord, my soul; all my inmost being, praise His holy name.'"}
+    ]
+  },
+  {
+    id:10, title:"Eternal Father, Strong to Save", author:"William Whiting", year:1860, category:"Devotional",
+    snippet:"Eternal Father, strong to save, whose arm hath bound the restless wave…",
+    historical:"Known as the 'Navy Hymn', this prayer was written by William Whiting in 1860 for one of his students about to sail to America. Set to music by John B. Dykes, it quickly became the official hymn of the US Navy and is regularly played at naval and state funerals, including that of President Franklin D. Roosevelt.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Eternal Father, strong to save,\nWhose arm hath bound the restless wave,\nWho bidd'st the mighty ocean deep\nIts own appointed limits keep;\nOh, hear us when we cry to Thee,\nFor those in peril on the sea!"},
+      {type:"verse",label:"Verse 2",text:"O Christ! Whose voice the waters heard\nAnd hushed their raging at Thy word,\nWho walkedst on the foaming deep,\nAnd calm amidst the storm didst sleep;\nOh, hear us when we cry to Thee,\nFor those in peril on the sea!"},
+      {type:"verse",label:"Verse 3",text:"Most Holy Spirit! Who didst brood\nUpon the chaos dark and rude,\nAnd bid its angry tumult cease,\nAnd give, for wild confusion, peace;\nOh, hear us when we cry to Thee,\nFor those in peril on the sea!"},
+      {type:"verse",label:"Verse 4",text:"O Trinity of love and power!\nOur brethren shield in danger's hour;\nFrom rock and tempest, fire and foe,\nProtect them wheresoe'er they go;\nThus evermore shall rise to Thee\nGlad hymns of praise from land and sea."}
+    ],
+    reflection:"Life is a sea voyage. The waters of trouble, uncertainty and loss surround us. But the One who said 'Peace, be still' to the raging storm is the same One who speaks peace into every storm of your life. Call upon the Eternal Father, and He will hear.",
+    scriptures:[
+      {ref:"Mark 4:39", text:"'He got up, rebuked the wind and said to the waves, 'Quiet! Be still!' Then the wind died down and it was completely calm.'"},
+      {ref:"Psalm 107:29", text:"'He stilled the storm to a whisper; the waves of the sea were hushed.'"}
+    ]
+  },
+  {
+    id:11, title:"Fairest Lord Jesus", author:"Anonymous (German)", year:1677, category:"Worship",
+    snippet:"Fairest Lord Jesus, ruler of all nature, O Thou of God and man the Son…",
+    historical:"This German hymn, sometimes called the 'Crusader's Hymn', dates to around 1677 though its origins are disputed. It was first published in Münster in 1677 and later translated into English by Joseph Seiss in 1873. Its simple, poetic beauty celebrating Christ's supremacy over all creation has made it a perennial favorite in Christian worship.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Fairest Lord Jesus, ruler of all nature,\nO Thou of God and man the Son;\nThee will I cherish, Thee will I honor,\nThou, my soul's glory, joy, and crown."},
+      {type:"verse",label:"Verse 2",text:"Fair are the meadows, fairer still the woodlands,\nRobed in the blooming garb of spring;\nJesus is fairer, Jesus is purer,\nWho makes the woeful heart to sing."},
+      {type:"verse",label:"Verse 3",text:"Fair is the sunshine, fairer still the moonlight,\nAnd all the twinkling starry host;\nJesus shines brighter, Jesus shines purer\nThan all the angels heaven can boast."},
+      {type:"verse",label:"Verse 4",text:"Beautiful Savior! Lord of all the nations!\nSon of God and Son of Man!\nGlory and honor, praise, adoration,\nNow and forevermore be Thine!"}
+    ],
+    reflection:"Creation is beautiful, but Jesus is more beautiful still. Every sunset, every flower, every starry sky is but a shadow of the One who made them. When you behold creation's glory today, let it lift your eyes to the One who is Fairest of all.",
+    scriptures:[
+      {ref:"Psalm 27:4", text:"'One thing I ask from the Lord… that I may gaze on the beauty of the Lord and seek Him in His temple.'"},
+      {ref:"Song of Solomon 5:16", text:"'His mouth is sweetness itself; he is altogether lovely.'"}
+    ]
+  },
+  {
+    id:12, title:"For the Beauty of the Earth", author:"Folliott S. Pierpoint", year:1864, category:"Thanksgiving",
+    snippet:"For the beauty of the earth, for the glory of the skies…",
+    historical:"Written by Folliott Sandford Pierpoint in 1864 while walking in the English countryside near Bath, this hymn of creation and thanksgiving was originally composed for Holy Communion. Its joyful enumeration of God's gifts makes it one of the most beloved Thanksgiving hymns. Conrad Kocher's melody 'Dix' perfectly captures its spirit of grateful joy.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"For the beauty of the earth,\nFor the glory of the skies,\nFor the love which from our birth\nOver and around us lies;"},
+      {type:"chorus",label:"Refrain",text:"Lord of all, to Thee we raise\nThis our hymn of grateful praise."},
+      {type:"verse",label:"Verse 2",text:"For the wonder of each hour,\nOf the day and of the night,\nHill and vale, and tree and flower,\nSun and moon, and stars of light;"},
+      {type:"verse",label:"Verse 3",text:"For the joy of ear and eye,\nFor the heart and mind's delight,\nFor the mystic harmony\nLinking sense to sound and sight;"},
+      {type:"verse",label:"Verse 4",text:"For the joy of human love,\nBrother, sister, parent, child,\nFriends on earth and friends above,\nFor all gentle thoughts and mild;"},
+      {type:"verse",label:"Verse 5",text:"For Thy Church that evermore\nLifteth holy hands above,\nOffering up on every shore\nHer pure sacrifice of love;"}
+    ],
+    reflection:"Gratitude is the posture of a healthy soul. Pierpoint's hymn teaches us to notice — to see the beauty in ordinary things: a morning sky, a child's laughter, a dear friendship. Today, count your blessings and raise your own hymn of grateful praise.",
+    scriptures:[
+      {ref:"Psalm 19:1", text:"'The heavens declare the glory of God; the skies proclaim the work of His hands.'"},
+      {ref:"1 Thessalonians 5:18", text:"'Give thanks in all circumstances; for this is God's will for you in Christ Jesus.'"}
+    ]
+  },
+  {
+    id:13, title:"Great Is Thy Faithfulness", author:"Thomas O. Chisholm", year:1923, category:"Thanksgiving",
+    snippet:"Great is Thy faithfulness, O God my Father; there is no shadow of turning with Thee…",
+    historical:"Thomas Chisholm wrote these words in 1923 based on Lamentations 3:22-23, 'His mercies are new every morning.' Chisholm, a newspaper editor turned minister, described it as simply an expression of the faithfulness of God in his own personal life. William Runyan composed the beloved tune. It became famous through Billy Graham's crusades, sung by George Beverly Shea.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Great is Thy faithfulness, O God my Father,\nThere is no shadow of turning with Thee;\nThou changest not, Thy compassions, they fail not;\nAs Thou hast been, Thou forever wilt be."},
+      {type:"chorus",label:"Chorus",text:"Great is Thy faithfulness!\nGreat is Thy faithfulness!\nMorning by morning new mercies I see;\nAll I have needed Thy hand hath provided—\nGreat is Thy faithfulness, Lord, unto me!"},
+      {type:"verse",label:"Verse 2",text:"Summer and winter, and springtime and harvest,\nSun, moon and stars in their courses above,\nJoin with all nature in manifold witness\nTo Thy great faithfulness, mercy and love."},
+      {type:"verse",label:"Verse 3",text:"Pardon for sin and a peace that endureth,\nThine own dear presence to cheer and to guide;\nStrength for today and bright hope for tomorrow,\nBlessings all mine, with ten thousand beside!"}
+    ],
+    reflection:"Every morning you wake up is evidence of God's faithfulness. The fact that the sun rose, that your heart is beating, that His mercies haven't run dry — these are not accidents. They are the fingerprints of a faithful God who has never once broken His promise.",
+    scriptures:[
+      {ref:"Lamentations 3:22-23", text:"'Because of the Lord's great love we are not consumed, for His compassions never fail. They are new every morning; great is Your faithfulness.'"},
+      {ref:"Psalm 36:5", text:"'Your love, Lord, reaches to the heavens, Your faithfulness to the skies.'"}
+    ]
+  },
+  {
+    id:14, title:"Guide Me, O Thou Great Jehovah", author:"William Williams", year:1745, category:"Devotional",
+    snippet:"Guide me, O Thou great Jehovah, pilgrim through this barren land…",
+    historical:"Written in Welsh by William Williams in 1745 as 'Arglwydd, arwain trwy'r anialwch', this hymn was translated into English by Peter Williams in 1771. It draws on the Exodus narrative, depicting the Christian life as a wilderness journey toward the promised land. It is the unofficial national hymn of Wales and is regularly sung at Welsh rugby internationals.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Guide me, O Thou great Jehovah,\nPilgrim through this barren land;\nI am weak, but Thou art mighty;\nHold me with Thy powerful hand;\nBread of heaven, Bread of heaven,\nFeed me till I want no more;"},
+      {type:"verse",label:"Verse 2",text:"Open now the crystal fountain,\nWhence the healing stream doth flow;\nLet the fire and cloudy pillar\nLead me all my journey through;\nStrong Deliverer, strong Deliverer,\nBe Thou still my Strength and Shield;"},
+      {type:"verse",label:"Verse 3",text:"When I tread the verge of Jordan,\nBid my anxious fears subside;\nDeath of deaths, and hell's destruction,\nLand me safe on Canaan's side;\nSongs of praises, songs of praises,\nI will ever give to Thee;"}
+    ],
+    reflection:"We are all pilgrims on a journey through a barren world toward a heavenly home. The wilderness can be frightening — but notice that Israel never navigated the desert alone. God went before them as a pillar of fire and cloud. He goes before you too.",
+    scriptures:[
+      {ref:"Exodus 13:21", text:"'By day the Lord went ahead of them in a pillar of cloud to guide them on their way and by night in a pillar of fire to give them light.'"},
+      {ref:"John 6:35", text:"'Then Jesus declared, 'I am the bread of life. Whoever comes to me will never go hungry…'"}
+    ]
+  },
+  {
+    id:15, title:"Holy, Holy, Holy", author:"Reginald Heber", year:1826, category:"Worship",
+    snippet:"Holy, holy, holy! Lord God Almighty! Early in the morning our song shall rise to Thee…",
+    historical:"Written by Bishop Reginald Heber in 1826 for Trinity Sunday, this hymn is widely considered the greatest hymn of the Trinity ever written. Alfred Lord Tennyson reportedly called it 'the greatest English hymn'. Based on Revelation 4:8-11, it captures the eternal worship of heaven and invites the church on earth to join that endless chorus.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Holy, holy, holy! Lord God Almighty!\nEarly in the morning our song shall rise to Thee;\nHoly, holy, holy! Merciful and mighty!\nGod in three Persons, blessèd Trinity!"},
+      {type:"verse",label:"Verse 2",text:"Holy, holy, holy! All the saints adore Thee,\nCasting down their golden crowns around the glassy sea;\nCherubim and seraphim falling down before Thee,\nWhich wert, and art, and evermore shalt be."},
+      {type:"verse",label:"Verse 3",text:"Holy, holy, holy! Though the darkness hide Thee,\nThough the eye of sinful man Thy glory may not see;\nOnly Thou art holy; there is none beside Thee,\nPerfect in power, in love, and purity."},
+      {type:"verse",label:"Verse 4",text:"Holy, holy, holy! Lord God Almighty!\nAll Thy works shall praise Thy name in earth, and sky, and sea;\nHoly, holy, holy! Merciful and mighty!\nGod in three Persons, blessèd Trinity!"}
+    ],
+    reflection:"'Holy' is the only attribute of God said three times in Scripture. Three times for three Persons; three times because it is ultimate, supreme, all-consuming. When you approach God in worship today, pause before rushing into your requests — let His holiness wash over you first.",
+    scriptures:[
+      {ref:"Revelation 4:8", text:"'Holy, holy, holy is the Lord God Almighty, who was, and is, and is to come.'"},
+      {ref:"Isaiah 6:3", text:"'And they were calling to one another: 'Holy, holy, holy is the Lord Almighty; the whole earth is full of His glory.'"}
+    ]
+  },
+  {
+    id:16, title:"How Great Thou Art", author:"Carl Boberg / Stuart Hine", year:1885, category:"Worship",
+    snippet:"O Lord my God, when I in awesome wonder consider all the worlds Thy hands have made…",
+    historical:"Swedish pastor Carl Boberg wrote the original poem 'O Store Gud' in 1885 after a thunderstorm. It was translated into English by Stuart K. Hine, who added the final verse about the Second Coming, in 1949. George Beverly Shea's renditions at Billy Graham crusades made it a global phenomenon. It was voted the UK's favorite hymn repeatedly.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"O Lord my God, when I in awesome wonder,\nConsider all the worlds Thy hands have made;\nI see the stars, I hear the rolling thunder,\nThy power throughout the universe displayed."},
+      {type:"chorus",label:"Chorus",text:"Then sings my soul, my Savior God, to Thee:\nHow great Thou art, how great Thou art!\nThen sings my soul, my Savior God, to Thee:\nHow great Thou art, how great Thou art!"},
+      {type:"verse",label:"Verse 2",text:"When through the woods, and forest glades I wander,\nAnd hear the birds sing sweetly in the trees;\nWhen I look down, from lofty mountain grandeur,\nAnd hear the brook, and feel the gentle breeze."},
+      {type:"verse",label:"Verse 3",text:"And when I think, that God, His Son not sparing;\nSent Him to die, I scarce can take it in;\nThat on the cross, my burden gladly bearing,\nHe bled and died to take away my sin."},
+      {type:"verse",label:"Verse 4",text:"When Christ shall come, with shout of acclamation,\nAnd take me home, what joy shall fill my heart!\nThen I shall bow, in humble adoration,\nAnd there proclaim: 'My God, how great Thou art!'"}
+    ],
+    reflection:"Boberg was caught in a thunderstorm and overwhelmed by the majesty of creation — and it drove him to worship. Look up from your phone today. Step outside. Let the sky, the wind, or the stars remind your soul of something it already knows: God is great.",
+    scriptures:[
+      {ref:"Psalm 19:1", text:"'The heavens declare the glory of God; the skies proclaim the work of His hands.'"},
+      {ref:"Job 38:4", text:"'Where were you when I laid the earth's foundation? Tell me, if you understand.'"}
+    ]
+  },
+  {
+    id:17, title:"I Need Thee Every Hour", author:"Annie S. Hawks", year:1872, category:"Devotional",
+    snippet:"I need Thee every hour, most gracious Lord; no tender voice like Thine can peace afford…",
+    historical:"Annie Hawks wrote this hymn in 1872 while doing her housework in Brooklyn, overwhelmed by a sense of nearness to God. She described feeling 'a strong impulse to write a song to Jesus.' Robert Lowry added the chorus. Years later, after her husband's death, Hawks remarked it was then she first truly understood the hymn's meaning.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"I need Thee every hour, most gracious Lord;\nNo tender voice like Thine can peace afford."},
+      {type:"chorus",label:"Chorus",text:"I need Thee, O I need Thee;\nEvery hour I need Thee!\nO bless me now, my Savior,\nI come to Thee."},
+      {type:"verse",label:"Verse 2",text:"I need Thee every hour; stay Thou nearby;\nTemptations lose their power when Thou art nigh."},
+      {type:"verse",label:"Verse 3",text:"I need Thee every hour, in joy or pain;\nCome quickly and abide, or life is vain."},
+      {type:"verse",label:"Verse 4",text:"I need Thee every hour; teach me Thy will;\nAnd Thy rich promises in me fulfill."},
+      {type:"verse",label:"Verse 5",text:"I need Thee every hour, most Holy One;\nO make me Thine indeed, Thou blessèd Son."}
+    ],
+    reflection:"Dependency on God is not weakness — it is wisdom. We were made to need Him. The moment we think we can manage on our own, pride has taken the throne. Hawks wrote this in a moment of domestic ordinariness — which means every ordinary hour of your day is an opportunity for prayer.",
+    scriptures:[
+      {ref:"John 15:5", text:"'I am the vine; you are the branches. If you remain in Me and I in you, you will bear much fruit; apart from Me you can do nothing.'"},
+      {ref:"Philippians 4:19", text:"'And my God will meet all your needs according to the riches of His glory in Christ Jesus.'"}
+    ]
+  },
+  {
+    id:18, title:"Immortal, Invisible, God Only Wise", author:"Walter Chalmers Smith", year:1867, category:"Worship",
+    snippet:"Immortal, invisible, God only wise, in light inaccessible hid from our eyes…",
+    historical:"Written by Scottish minister Walter Chalmers Smith in 1867 and published in 1876, this hymn is a majestic meditation on the transcendence and incomprehensibility of God. Drawing on 1 Timothy 1:17, it stands as one of the most theologically rich hymns ever written, celebrating God's attributes through vivid, poetic imagery.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Immortal, invisible, God only wise,\nIn light inaccessible hid from our eyes,\nMost blessèd, most glorious, the Ancient of Days,\nAlmighty, victorious, Thy great name we praise."},
+      {type:"verse",label:"Verse 2",text:"Unresting, unhasting, and silent as light,\nNor wanting, nor wasting, Thou rulest in might;\nThy justice, like mountains high soaring above\nThy clouds which are fountains of goodness and love."},
+      {type:"verse",label:"Verse 3",text:"To all, life Thou givest, to both great and small;\nIn all life Thou livest, the true life of all;\nWe blossom and flourish as leaves on the tree,\nAnd wither and perish—but naught changeth Thee."},
+      {type:"verse",label:"Verse 4",text:"Great Father of glory, pure Father of light,\nThine angels adore Thee, all veiling their sight;\nAll praise we would render; O help us to see\n'Tis only the splendor of light hideth Thee."}
+    ],
+    reflection:"Some days God feels distant — invisible, hidden in unapproachable light. But Smith reminds us this is not absence, it is transcendence. The God who seems hidden is the same God who sustains every leaf, every heartbeat, every galaxy. He is closer than your breath.",
+    scriptures:[
+      {ref:"1 Timothy 1:17", text:"'Now to the King eternal, immortal, invisible, the only God, be honor and glory for ever and ever.'"},
+      {ref:"Acts 17:28", text:"'For in Him we live and move and have our being.'"}
+    ]
+  },
+  {
+    id:19, title:"Jesus Loves Me", author:"Anna B. Warner", year:1860, category:"Devotional",
+    snippet:"Jesus loves me! This I know, for the Bible tells me so…",
+    historical:"Written by Anna Bartlett Warner in 1860 as part of a novel 'Say and Seal', where the words were recited to comfort a dying child. William Bradbury set the words to music and added the famous chorus in 1862. Karl Barth, the great Swiss theologian, reportedly said that the most profound thought he could offer was: 'Jesus loves me, this I know.'",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Jesus loves me! This I know,\nFor the Bible tells me so;\nLittle ones to Him belong;\nThey are weak, but He is strong."},
+      {type:"chorus",label:"Chorus",text:"Yes, Jesus loves me!\nYes, Jesus loves me!\nYes, Jesus loves me!\nThe Bible tells me so."},
+      {type:"verse",label:"Verse 2",text:"Jesus loves me! He who died\nHeaven's gate to open wide;\nHe will wash away my sin,\nLet His little child come in."},
+      {type:"verse",label:"Verse 3",text:"Jesus loves me! He will stay\nClose beside me all the way;\nThou hast bled and died for me;\nI will henceforth live for Thee."}
+    ],
+    reflection:"No theological library can improve upon these words. 'Jesus loves me — this I know.' Not 'I think', not 'I hope', but 'I know.' On your hardest day, when feelings lie and fears shout, return to this bedrock: the Bible tells me so. That is enough.",
+    scriptures:[
+      {ref:"Romans 8:38-39", text:"'For I am convinced that neither death nor life… will be able to separate us from the love of God that is in Christ Jesus our Lord.'"},
+      {ref:"1 John 4:10", text:"'This is love: not that we loved God, but that He loved us and sent His Son as an atoning sacrifice for our sins.'"}
+    ]
+  },
+  {
+    id:20, title:"Joyful, Joyful, We Adore Thee", author:"Henry van Dyke", year:1907, category:"Praise",
+    snippet:"Joyful, joyful, we adore Thee, God of glory, Lord of love…",
+    historical:"Henry van Dyke, a Princeton professor and minister, wrote this hymn in 1907 while a guest preacher in Massachusetts, inspired by the beauty of the Berkshire Mountains. He asked that it be sung to Beethoven's 'Ode to Joy' theme from the 9th Symphony. It was later used famously in the film 'Sister Act'.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Joyful, joyful, we adore Thee,\nGod of glory, Lord of love;\nHearts unfold like flowers before Thee,\nOpening to the sun above.\nMelt the clouds of sin and sadness;\nDrive the dark of doubt away;\nGiver of immortal gladness,\nFill us with the light of day!"},
+      {type:"verse",label:"Verse 2",text:"All Thy works with joy surround Thee,\nEarth and heaven reflect Thy rays,\nStars and angels sing around Thee,\nCenter of unbroken praise.\nField and forest, vale and mountain,\nFlowery meadow, flashing sea,\nSinging bird and flowing fountain\nCall us to rejoice in Thee."},
+      {type:"verse",label:"Verse 3",text:"Thou art giving and forgiving,\nEver blessing, ever blest,\nWell-spring of the joy of living,\nOcean depth of happy rest!\nThou our Father, Christ our Brother,\nAll who live in love are Thine;\nTeach us how to love each other,\nLift us to the joy divine."},
+      {type:"verse",label:"Verse 4",text:"Mortals, join the happy chorus,\nWhich the morning stars began;\nFather love is reigning o'er us,\nBrother love binds man to man.\nEver singing, march we onward,\nVictors in the midst of strife,\nJoyful music leads us sunward\nIn the triumph song of life."}
+    ],
+    reflection:"Van Dyke pairs the greatest German symphony with the joy of Christian faith — and the combination is irresistible. The Christian life is meant to be joyful! Not because circumstances are perfect, but because the God of glory is our Father. Let joy be your act of worship today.",
+    scriptures:[
+      {ref:"Nehemiah 8:10", text:"'Do not grieve, for the joy of the Lord is your strength.'"},
+      {ref:"Philippians 4:4", text:"'Rejoice in the Lord always. I will say it again: Rejoice!'"}
+    ]
+  },
+  {
+    id:21, title:"Lead, Kindly Light", author:"John Henry Newman", year:1833, category:"Devotional",
+    snippet:"Lead, kindly Light, amid the encircling gloom, lead Thou me on…",
+    historical:"Written in 1833 by John Henry Newman while ill and stranded on a ship off the coast of Sicily, this hymn reflects a soul in spiritual uncertainty seeking guidance. Newman wrote it before his famous conversion from Anglicanism to Roman Catholicism. President Abraham Lincoln reportedly said it was his favorite hymn.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Lead, kindly Light, amid the encircling gloom,\nLead Thou me on;\nThe night is dark, and I am far from home;\nLead Thou me on.\nKeep Thou my feet; I do not ask to see\nThe distant scene—one step enough for me."},
+      {type:"verse",label:"Verse 2",text:"I was not ever thus, nor prayed that Thou\nShouldst lead me on;\nI loved to choose and see my path; but now\nLead Thou me on.\nI loved the garish day, and, spite of fears,\nPride ruled my will; remember not past years."},
+      {type:"verse",label:"Verse 3",text:"So long Thy power hath blest me, sure it still\nWill lead me on,\nO'er moor and fen, o'er crag and torrent, till\nThe night is gone;\nAnd with the morn those angel faces smile,\nWhich I have loved long since, and lost awhile."}
+    ],
+    reflection:"'One step enough for me.' We want GPS; God often gives us a lantern — enough light for the next step. Newman's prayer teaches us to surrender our need to see the whole path and simply trust the One who holds our hand in the dark. That is faith.",
+    scriptures:[
+      {ref:"Psalm 119:105", text:"'Your word is a lamp for my feet, a light on my path.'"},
+      {ref:"Proverbs 3:5-6", text:"'Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to Him, and He will make your paths straight.'"}
+    ]
+  },
+  {
+    id:22, title:"Leaning on the Everlasting Arms", author:"Elisha A. Hoffman", year:1887, category:"Devotional",
+    snippet:"What a fellowship, what a joy divine, leaning on the everlasting arms…",
+    historical:"Elisha A. Hoffman wrote this hymn in 1887 after a conversation with a widow who asked how she could possibly face her sorrows. Hoffman quoted Deuteronomy 33:27 — 'underneath are the everlasting arms' — and she responded with the words of the chorus. The hymn was made famous by Ira Sankey and has been beloved in gospel tradition ever since.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"What a fellowship, what a joy divine,\nLeaning on the everlasting arms;\nWhat a blessedness, what a peace is mine,\nLeaning on the everlasting arms."},
+      {type:"chorus",label:"Chorus",text:"Leaning, leaning,\nSafe and secure from all alarms;\nLeaning, leaning,\nLeaning on the everlasting arms."},
+      {type:"verse",label:"Verse 2",text:"Oh, how sweet to walk in this pilgrim way,\nLeaning on the everlasting arms;\nOh, how bright the path grows from day to day,\nLeaning on the everlasting arms."},
+      {type:"verse",label:"Verse 3",text:"What have I to dread, what have I to fear,\nLeaning on the everlasting arms;\nI have blessèd peace with my Lord so near,\nLeaning on the everlasting arms."}
+    ],
+    reflection:"A grieving widow's question gave birth to one of the most comforting hymns in the Christian tradition. Whatever weight you carry today — sorrow, anxiety, exhaustion — you are invited to lean. The arms that uphold the universe are underneath you.",
+    scriptures:[
+      {ref:"Deuteronomy 33:27", text:"'The eternal God is your refuge, and underneath are the everlasting arms.'"},
+      {ref:"Matthew 11:28", text:"'Come to Me, all you who are weary and burdened, and I will give you rest.'"}
+    ]
+  },
+  {
+    id:23, title:"Lord, I Want to Be a Christian", author:"Traditional African American Spiritual", year:1750, category:"Devotional",
+    snippet:"Lord, I want to be a Christian in my heart, in my heart…",
+    historical:"This African American spiritual dates back to the 18th century and is among the most heartfelt expressions of sincere conversion in Christian song. It is believed to have originated in Virginia around 1750 and was preserved through oral tradition among enslaved African Americans who found in Christianity both hope and profound spiritual expression.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Lord, I want to be a Christian in my heart, in my heart,\nLord, I want to be a Christian in my heart.\nIn my heart, in my heart,\nLord, I want to be a Christian in my heart."},
+      {type:"verse",label:"Verse 2",text:"Lord, I want to be more loving in my heart, in my heart,\nLord, I want to be more loving in my heart.\nIn my heart, in my heart,\nLord, I want to be more loving in my heart."},
+      {type:"verse",label:"Verse 3",text:"Lord, I want to be more holy in my heart, in my heart,\nLord, I want to be more holy in my heart.\nIn my heart, in my heart,\nLord, I want to be more holy in my heart."},
+      {type:"verse",label:"Verse 4",text:"Lord, I want to be like Jesus in my heart, in my heart,\nLord, I want to be like Jesus in my heart.\nIn my heart, in my heart,\nLord, I want to be like Jesus in my heart."}
+    ],
+    reflection:"This simple spiritual cuts through all theological complexity to the core desire of every believer: not just to call oneself a Christian, but to be one — in the heart. External religion without internal transformation is an empty shell. Pray this prayer as your own today.",
+    scriptures:[
+      {ref:"Romans 10:9", text:"'If you declare with your mouth, 'Jesus is Lord,' and believe in your heart that God raised Him from the dead, you will be saved.'"},
+      {ref:"Ezekiel 36:26", text:"'I will give you a new heart and put a new spirit in you.'"}
+    ]
+  },
+  {
+    id:24, title:"Mighty Fortress Is Our God, A", author:"Martin Luther", year:1529, category:"Worship",
+    snippet:"A mighty fortress is our God, a bulwark never failing…",
+    historical:"Martin Luther wrote this hymn around 1529, based on Psalm 46. Often called the 'Battle Hymn of the Reformation', it became the anthem of the Protestant Reformation and is still Luther's best-known hymn. Historian Thomas Carlyle called it 'a true Marseillaise of the Reformation.' Luther reportedly wrote it during a period of intense spiritual warfare.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"A mighty fortress is our God,\nA bulwark never failing;\nOur helper He, amid the flood\nOf mortal ills prevailing:\nFor still our ancient foe\nDoth seek to work us woe;\nHis craft and power are great,\nAnd armed with cruel hate,\nOn earth is not his equal."},
+      {type:"verse",label:"Verse 2",text:"Did we in our own strength confide,\nOur striving would be losing;\nWere not the right Man on our side,\nThe Man of God's own choosing:\nDost ask who that may be?\nChrist Jesus, it is He;\nLord Sabaoth, His name,\nFrom age to age the same,\nAnd He must win the battle."},
+      {type:"verse",label:"Verse 3",text:"And though this world, with devils filled,\nShould threaten to undo us,\nWe will not fear, for God hath willed\nHis truth to triumph through us:\nThe Prince of Darkness grim,\nWe tremble not for him;\nHis rage we can endure,\nFor lo, his doom is sure,\nOne little word shall fell him."},
+      {type:"verse",label:"Verse 4",text:"That word above all earthly powers,\nNo thanks to them, abideth;\nThe Spirit and the gifts are ours\nThrough Him who with us sideth:\nLet goods and kindred go,\nThis mortal life also;\nThe body they may kill:\nGod's truth abideth still,\nHis kingdom is forever."}
+    ],
+    reflection:"Luther wrote this in the thick of spiritual battle, when the entire church system of his day was against him. 'Did we in our own strength confide — our striving would be losing.' The battle is not won by our cleverness or force, but by the One who has already won.",
+    scriptures:[
+      {ref:"Psalm 46:1", text:"'God is our refuge and strength, an ever-present help in trouble.'"},
+      {ref:"Ephesians 6:10-11", text:"'Finally, be strong in the Lord and in His mighty power. Put on the full armor of God, so that you can take your stand against the devil's schemes.'"}
+    ]
+  },
+  {
+    id:25, title:"Nearer, My God, to Thee", author:"Sarah F. Adams", year:1841, category:"Devotional",
+    snippet:"Nearer, my God, to Thee, nearer to Thee! E'en though it be a cross that raiseth me…",
+    historical:"Written by Sarah Flower Adams in 1841 based on Jacob's dream at Bethel in Genesis 28, this hymn has become a beloved classic of devotional literature. It was reportedly played by the band on the Titanic as the ship sank in 1912, lending it an almost legendary status. President McKinley reportedly whispered its words as he lay dying in 1901.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Nearer, my God, to Thee, nearer to Thee!\nE'en though it be a cross that raiseth me;\nStill all my song shall be, nearer, my God, to Thee!\nNearer, my God, to Thee, nearer to Thee!"},
+      {type:"verse",label:"Verse 2",text:"Though like the wanderer, the sun gone down,\nDarkness be over me, my rest a stone;\nYet in my dreams I'd be nearer, my God, to Thee!\nNearer, my God, to Thee, nearer to Thee!"},
+      {type:"verse",label:"Verse 3",text:"There let the way appear, steps unto heaven;\nAll that Thou sendest me in mercy given;\nAngels to beckon me nearer, my God, to Thee!\nNearer, my God, to Thee, nearer to Thee!"},
+      {type:"verse",label:"Verse 4",text:"Then with my waking thoughts bright with Thy praise,\nOut of my stony griefs Bethel I'll raise;\nSo by my woes to be nearer, my God, to Thee!\nNearer, my God, to Thee, nearer to Thee!"},
+      {type:"verse",label:"Verse 5",text:"Or, if on joyful wing cleaving the sky,\nSun, moon, and stars forgot, upward I'll fly,\nStill all my song shall be, nearer, my God, to Thee!\nNearer, my God, to Thee, nearer to Thee!"}
+    ],
+    reflection:"Adams draws on Jacob's lonely night, sleeping on stone, dreaming of heaven's ladder. Every 'stone pillow' in your life — every hardship, every loss, every dark night — can become a Bethel, a place where heaven touches earth, if you turn your face toward God.",
+    scriptures:[
+      {ref:"Genesis 28:16-17", text:"'Surely the Lord is in this place, and I was not aware of it… This is none other than the house of God; this is the gate of heaven.'"},
+      {ref:"James 4:8", text:"'Come near to God and He will come near to you.'"}
+    ]
+  },
+  {
+    id:26, title:"O for a Thousand Tongues to Sing", author:"Charles Wesley", year:1739, category:"Praise",
+    snippet:"O for a thousand tongues to sing my great Redeemer's praise…",
+    historical:"Written by Charles Wesley in 1739 on the first anniversary of his conversion, this hymn was originally written with eighteen stanzas. John Wesley placed it as the first hymn in the Methodist hymnal as a programmatic statement of what Methodist singing should accomplish. The title comes from Wesley's mentor Peter Böhler who told him: 'If I had a thousand tongues, I would praise Christ with all of them.'",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"O for a thousand tongues to sing\nMy great Redeemer's praise,\nThe glories of my God and King,\nThe triumphs of His grace!"},
+      {type:"verse",label:"Verse 2",text:"My gracious Master and my God,\nAssist me to proclaim,\nTo spread through all the earth abroad,\nThe honors of Thy name."},
+      {type:"verse",label:"Verse 3",text:"Jesus! the name that charms our fears,\nThat bids our sorrows cease;\n'Tis music in the sinner's ears,\n'Tis life, and health, and peace."},
+      {type:"verse",label:"Verse 4",text:"He breaks the power of canceled sin,\nHe sets the prisoner free;\nHis blood can make the foulest clean;\nHis blood availed for me."},
+      {type:"verse",label:"Verse 5",text:"He speaks, and listening to His voice,\nNew life the dead receive;\nThe mournful, broken hearts rejoice,\nThe humble poor believe."}
+    ],
+    reflection:"Wesley wrote this a year after his heart was 'strangely warmed.' The overflow of genuine encounter with Christ is an inability to keep quiet about it. One tongue is never enough. Let the redeemed say so today — tell someone about the grace that found you.",
+    scriptures:[
+      {ref:"Psalm 34:1-3", text:"'I will extol the Lord at all times; His praise will always be on my lips… Glorify the Lord with me; let us exalt His name together.'"},
+      {ref:"Acts 4:20", text:"'As for us, we cannot help speaking about what we have seen and heard.'"}
+    ]
+  },
+  {
+    id:27, title:"O God, Our Help in Ages Past", author:"Isaac Watts", year:1719, category:"Thanksgiving",
+    snippet:"O God, our help in ages past, our hope for years to come…",
+    historical:"Isaac Watts wrote this paraphrase of Psalm 90 in 1719 during a time of national uncertainty following Queen Anne's death and the threat of the Stuart succession. It was altered by John Wesley in 1738. It has been sung at national services, Remembrance Sunday ceremonies, and is often called 'England's national hymn' by Christians.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"O God, our help in ages past,\nOur hope for years to come,\nOur shelter from the stormy blast,\nAnd our eternal home."},
+      {type:"verse",label:"Verse 2",text:"Under the shadow of Thy throne\nThy saints have dwelt secure;\nSufficient is Thine arm alone,\nAnd our defense is sure."},
+      {type:"verse",label:"Verse 3",text:"Before the hills in order stood,\nOr earth received her frame,\nFrom everlasting Thou art God,\nTo endless years the same."},
+      {type:"verse",label:"Verse 4",text:"A thousand ages in Thy sight\nAre like an evening gone;\nShort as the watch that ends the night\nBefore the rising sun."},
+      {type:"verse",label:"Verse 5",text:"Time, like an ever-rolling stream,\nBears all its sons away;\nThey fly, forgotten, as a dream\nDies at the opening day."},
+      {type:"verse",label:"Verse 6",text:"O God, our help in ages past,\nOur hope for years to come,\nBe Thou our guard while troubles last,\nAnd our eternal home."}
+    ],
+    reflection:"Nations fall. Empires fade. Time sweeps everything away. But Watts anchors the soul in the one fixed point in all of history: the eternal God. Whatever turbulence surrounds your life today, remember — the One who was your help in ages past remains your hope for years to come.",
+    scriptures:[
+      {ref:"Psalm 90:1-2", text:"'Lord, you have been our dwelling place throughout all generations. Before the mountains were born… from everlasting to everlasting You are God.'"},
+      {ref:"Hebrews 13:8", text:"'Jesus Christ is the same yesterday and today and forever.'"}
+    ]
+  },
+  {
+    id:28, title:"Praise to the Lord, the Almighty", author:"Joachim Neander", year:1680, category:"Praise",
+    snippet:"Praise to the Lord, the Almighty, the King of creation…",
+    historical:"Written in German by Joachim Neander in 1680 as 'Lobe den Herren', this triumphant hymn of praise was translated into English by Catherine Winkworth in 1863. Neander was a Reformed German pastor whose life was tragically short — he died at 30 — but this hymn has outlived him by centuries. The Neander Valley in Germany, where Neanderthal fossils were later found, bears his name.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Praise to the Lord, the Almighty, the King of creation!\nO my soul, praise Him, for He is thy health and salvation!\nAll ye who hear, now to His temple draw near;\nJoin me in glad adoration!"},
+      {type:"verse",label:"Verse 2",text:"Praise to the Lord, who o'er all things so wondrously reigneth,\nShelters thee under His wings, yea, so gently sustaineth!\nHast thou not seen how thy desires e'er have been\nGranted in what He ordaineth?"},
+      {type:"verse",label:"Verse 3",text:"Praise to the Lord, who doth prosper thy work and defend thee!\nSurely His goodness and mercy here daily attend thee.\nPonder anew what the Almighty can do,\nIf with His love He befriend thee."},
+      {type:"verse",label:"Verse 4",text:"Praise to the Lord, O let all that is in me adore Him!\nAll that hath life and breath, come now with praises before Him.\nLet the Amen sound from His people again;\nGladly for aye we adore Him."}
+    ],
+    reflection:"'Let all that is in me adore Him' — not just a Sunday voice but every corner of your being: your intellect, your emotions, your will, your body. Praise is not a performance; it is the overflow of a soul that has tasted God's goodness and cannot be silent.",
+    scriptures:[
+      {ref:"Psalm 150:6", text:"'Let everything that has breath praise the Lord. Praise the Lord!'"},
+      {ref:"Psalm 103:1", text:"'Praise the Lord, my soul; all my inmost being, praise His holy name.'"}
+    ]
+  },
+  {
+    id:29, title:"Rock of Ages", author:"Augustus M. Toplady", year:1763, category:"Devotional",
+    snippet:"Rock of Ages, cleft for me, let me hide myself in Thee…",
+    historical:"Augustus Toplady wrote this hymn in 1763, inspired by the image of sheltering in a cleft in the limestone rocks of Burrington Combe in Somerset, England. The hymn is a theological masterpiece on the insufficiency of human merit and the all-sufficiency of Christ's atoning work. The famous William Gladstone reportedly spent three months translating it into Greek.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Rock of Ages, cleft for me,\nLet me hide myself in Thee;\nLet the water and the blood,\nFrom Thy wounded side which flowed,\nBe of sin the double cure;\nSave from wrath and make me pure."},
+      {type:"verse",label:"Verse 2",text:"Not the labor of my hands\nCan fulfill Thy law's demands;\nCould my zeal no respite know,\nCould my tears forever flow,\nAll for sin could not atone;\nThou must save, and Thou alone."},
+      {type:"verse",label:"Verse 3",text:"Nothing in my hand I bring,\nSimply to the cross I cling;\nNaked, come to Thee for dress;\nHelpless, look to Thee for grace;\nFoul, I to the fountain fly;\nWash me, Savior, or I die."},
+      {type:"verse",label:"Verse 4",text:"While I draw this fleeting breath,\nWhen mine eyes shall close in death,\nWhen I soar to worlds unknown,\nSee Thee on Thy judgment throne,\nRock of Ages, cleft for me,\nLet me hide myself in Thee."}
+    ],
+    reflection:"'Nothing in my hand I bring; simply to the cross I cling.' In an age that celebrates achievement and self-sufficiency, Toplady's prayer is countercultural and profoundly liberating. You cannot earn what Christ freely gives. Come empty-handed to the Rock.",
+    scriptures:[
+      {ref:"1 Corinthians 10:4", text:"'And that rock was Christ.'"},
+      {ref:"Isaiah 26:4", text:"'Trust in the Lord forever, for the Lord, the Lord Himself, is the Rock eternal.'"}
+    ]
+  },
+  {
+    id:30, title:"Softly and Tenderly", author:"Will L. Thompson", year:1880, category:"Devotional",
+    snippet:"Softly and tenderly Jesus is calling, calling for you and for me…",
+    historical:"Will Thompson, known as 'the bard of Ohio', wrote this invitation hymn in 1880. The story is told that when Dwight L. Moody was dying, he said to Thompson, 'Will, I would rather have written Softly and Tenderly than anything I have been able to do in my whole life.' It remains one of the most beloved evangelistic hymns of all time.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Softly and tenderly Jesus is calling,\nCalling for you and for me;\nSee, on the portals He's waiting and watching,\nWatching for you and for me."},
+      {type:"chorus",label:"Chorus",text:"Come home, come home,\nYe who are weary, come home;\nEarnestly, tenderly, Jesus is calling,\nCalling, O sinner, come home!"},
+      {type:"verse",label:"Verse 2",text:"Why should we tarry when Jesus is pleading,\nPleading for you and for me?\nWhy should we linger and heed not His mercies,\nMercies for you and for me?"},
+      {type:"verse",label:"Verse 3",text:"Time is now fleeting, the moments are passing,\nPassing from you and from me;\nShadows are gathering, deathbeds are coming,\nComing for you and for me."},
+      {type:"verse",label:"Verse 4",text:"O for the wonderful love He has promised,\nPromised for you and for me!\nThough we have sinned, He has mercy and pardon,\nPardon for you and for me."}
+    ],
+    reflection:"The tenderness of Christ's calling is what undoes us. He does not bellow from a distance or shame from the doorway — He waits. He watches. He calls softly. If you have wandered, you are still being called. The door is still open. Come home.",
+    scriptures:[
+      {ref:"Luke 15:20", text:"'But while he was still a long way off, his father saw him and was filled with compassion for him; he ran to his son, threw his arms around him and kissed him.'"},
+      {ref:"Revelation 3:20", text:"'Here I am! I stand at the door and knock. If anyone hears my voice and opens the door, I will come in.'"}
+    ]
+  },
+  {
+    id:31, title:"The Old Rugged Cross", author:"George Bennard", year:1912, category:"Worship",
+    snippet:"On a hill far away stood an old rugged cross, the emblem of suffering and shame…",
+    historical:"George Bennard wrote this hymn in 1912 while traveling in Michigan, following a period of deep spiritual struggle and prayer about the meaning of the cross. He said he saw the Christ of the cross as someone who understood suffering. After its debut performance, the hymn spread rapidly and was voted the most beloved American hymn of the 20th century in a 1976 poll.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"On a hill far away stood an old rugged cross,\nThe emblem of suffering and shame;\nAnd I love that old cross where the dearest and best\nFor a world of lost sinners was slain."},
+      {type:"chorus",label:"Chorus",text:"So I'll cherish the old rugged cross,\nTill my trophies at last I lay down;\nI will cling to the old rugged cross,\nAnd exchange it some day for a crown."},
+      {type:"verse",label:"Verse 2",text:"O that old rugged cross, so despised by the world,\nHas a wondrous attraction for me;\nFor the dear Lamb of God left His glory above\nTo bear it to dark Calvary."},
+      {type:"verse",label:"Verse 3",text:"In that old rugged cross, stained with blood so divine,\nA wondrous beauty I see,\nFor 'twas on that old cross Jesus suffered and died,\nTo pardon and sanctify me."},
+      {type:"verse",label:"Verse 4",text:"To the old rugged cross I will ever be true;\nIts shame and reproach gladly bear;\nThen He'll call me some day to my home far away,\nWhere His glory forever I'll share."}
+    ],
+    reflection:"The cross was not a beautiful object — it was an instrument of execution, of shame, of Roman brutality. And yet Bennard says he loves it. Because what happened on that cross transformed the most horrible thing into the most hopeful thing in human history: redemption.",
+    scriptures:[
+      {ref:"Galatians 6:14", text:"'May I never boast except in the cross of our Lord Jesus Christ.'"},
+      {ref:"1 Corinthians 1:18", text:"'For the message of the cross is foolishness to those who are perishing, but to us who are being saved it is the power of God.'"}
+    ]
+  },
+  {
+    id:32, title:"There Is a Fountain Filled with Blood", author:"William Cowper", year:1772, category:"Worship",
+    snippet:"There is a fountain filled with blood drawn from Emmanuel's veins…",
+    historical:"William Cowper, who battled severe depression throughout his life, wrote this hymn in 1772 based on Zechariah 13:1. Despite — or perhaps because of — his mental anguish, Cowper wrote some of the most moving hymns in the English language. He co-wrote the Olney Hymns collection with John Newton, and this hymn remains a powerful testimony to the cleansing power of Christ's blood.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"There is a fountain filled with blood\nDrawn from Emmanuel's veins;\nAnd sinners plunged beneath that flood\nLose all their guilty stains."},
+      {type:"chorus",label:"Chorus",text:"Lose all their guilty stains,\nLose all their guilty stains;\nAnd sinners plunged beneath that flood\nLose all their guilty stains."},
+      {type:"verse",label:"Verse 2",text:"The dying thief rejoiced to see\nThat fountain in his day;\nAnd there have I, though vile as he,\nWashed all my sins away."},
+      {type:"verse",label:"Verse 3",text:"Dear dying Lamb, Thy precious blood\nShall never lose its power\nTill all the ransomed Church of God\nBe saved, to sin no more."},
+      {type:"verse",label:"Verse 4",text:"E'er since, by faith, I saw the stream\nThy flowing wounds supply,\nRedeeming love has been my theme,\nAnd shall be till I die."}
+    ],
+    reflection:"Cowper wrote this from the depths of depression, and yet it overflows with certainty: the blood of Christ 'shall never lose its power.' The fountain is still flowing. Whatever guilt, whatever failure, whatever stain you bring — it is not beyond the reach of redeeming love.",
+    scriptures:[
+      {ref:"Zechariah 13:1", text:"'On that day a fountain will be opened to the house of David and the inhabitants of Jerusalem, to cleanse them from sin and impurity.'"},
+      {ref:"1 John 1:7", text:"'The blood of Jesus, His Son, purifies us from all sin.'"}
+    ]
+  },
+  {
+    id:33, title:"To God Be the Glory", author:"Fanny Crosby", year:1875, category:"Thanksgiving",
+    snippet:"To God be the glory, great things He hath taught us, great things He hath done…",
+    historical:"Fanny Crosby wrote this hymn in 1875, but it was largely unknown in America until Billy Graham's London crusade in 1954 where it was rediscovered and sung nightly. Graham brought it back to America and it became a staple of evangelical worship worldwide. Despite being blind, Crosby said she never wrote a word that was not first heard in her heart.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"To God be the glory, great things He hath taught us,\nGreat things He hath done, and great our rejoicing\nThrough Jesus the Son;\nBut purer, and higher, and greater will be\nOur wonder, our transport, when Jesus we see."},
+      {type:"chorus",label:"Chorus",text:"Praise the Lord, praise the Lord,\nLet the earth hear His voice!\nPraise the Lord, praise the Lord,\nLet the people rejoice!\nO come to the Father, through Jesus the Son,\nAnd give Him the glory, great things He hath done."},
+      {type:"verse",label:"Verse 2",text:"O perfect redemption, the purchase of blood,\nTo every believer the promise of God;\nThe vilest offender who truly believes,\nThat moment from Jesus a pardon receives."},
+      {type:"verse",label:"Verse 3",text:"Great things He hath taught us, great things He hath done,\nAnd great our rejoicing through Jesus the Son;\nBut purer, and higher, and greater will be\nOur wonder, our rapture, when Jesus we see."}
+    ],
+    reflection:"Crosby had every reason to hold back — blind from infancy, yet she refused to let her limitations define her worship. Instead she directed all glory to God for 'great things He hath done.' What great things has God done in your life that deserve a song of thanksgiving?",
+    scriptures:[
+      {ref:"Psalm 126:3", text:"'The Lord has done great things for us, and we are filled with joy.'"},
+      {ref:"Revelation 19:7", text:"'Let us rejoice and be glad and give Him glory!'"}
+    ]
+  },
+  {
+    id:34, title:"Unto Us a Child Is Born", author:"Traditional / George Frideric Handel", year:1741, category:"Worship",
+    snippet:"Unto us a Child is born, unto us a Son is given…",
+    historical:"Based on Isaiah 9:6 and immortalized in Handel's Messiah of 1741, this text has been sung by choirs across the world for nearly three centuries. The soprano aria from Messiah remains one of the most profound musical settings of Scripture ever composed. The 'Hallelujah Chorus' that follows established the tradition of standing in reverence at its performance.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Unto us a Child is born,\nUnto us a Son is given;\nAnd the government shall be\nUpon His shoulder.\nAnd His name shall be called:\nWonderful, Counselor,\nThe Mighty God,\nThe Everlasting Father,\nThe Prince of Peace."},
+      {type:"verse",label:"Verse 2",text:"Of the increase of His government\nAnd peace there will be no end,\nUpon the throne of David\nAnd over His kingdom,\nTo order it and establish it\nWith judgment and justice\nFrom that time forward,\nEven forever."}
+    ],
+    reflection:"Seven centuries before Bethlehem, Isaiah named this Child with titles that stagger the imagination: Wonderful, Counselor, Mighty God, Everlasting Father, Prince of Peace. Every name is a promise. Is He your Counselor today? Your Peace? Let each name minister to the need of this hour.",
+    scriptures:[
+      {ref:"Isaiah 9:6", text:"'For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.'"},
+      {ref:"Luke 2:11", text:"'Today in the town of David a Savior has been born to you; He is the Messiah, the Lord.'"}
+    ]
+  },
+  {
+    id:35, title:"We Gather Together", author:"Adrianus Valerius", year:1597, category:"Thanksgiving",
+    snippet:"We gather together to ask the Lord's blessing; He chastens and hastens His will to make known…",
+    historical:"This Dutch hymn was written in 1597 to celebrate the defeat of Spanish forces in the Netherlands, a victory seen as God's deliverance of the Dutch Reformed church. Translated into English by Theodore Baker in 1894, it became closely associated with Thanksgiving celebrations in America, especially after World War II when it was sung at services of national thanksgiving.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"We gather together to ask the Lord's blessing;\nHe chastens and hastens His will to make known;\nThe wicked oppressing now cease from distressing;\nSing praises to His name; He forgets not His own."},
+      {type:"verse",label:"Verse 2",text:"Beside us to guide us, our God with us joining,\nOrdaining, maintaining His kingdom divine;\nSo from the beginning the fight we were winning;\nThou, Lord, wast at our side; all glory be Thine!"},
+      {type:"verse",label:"Verse 3",text:"We all do extol Thee, Thou leader triumphant,\nAnd pray that Thou still our defender wilt be.\nLet Thy congregation escape tribulation;\nThy name be ever praised! O Lord, make us free!"}
+    ],
+    reflection:"Gratitude flourishes in community. This hymn was sung by a whole people giving thanks for deliverance. When did you last gather with others to recount God's faithfulness? Thanksgiving is amplified when it echoes in the assembly of God's people.",
+    scriptures:[
+      {ref:"Psalm 100:4", text:"'Enter His gates with thanksgiving and His courts with praise; give thanks to Him and praise His name.'"},
+      {ref:"Hebrews 10:25", text:"'Not giving up meeting together, as some are in the habit of doing, but encouraging one another.'"}
+    ]
+  },
+  {
+    id:36, title:"What a Friend We Have in Jesus", author:"Joseph M. Scriven", year:1855, category:"Devotional",
+    snippet:"What a friend we have in Jesus, all our sins and griefs to bear…",
+    historical:"Joseph Scriven wrote this hymn in 1855 as a poem to comfort his mother in Ireland during her illness, never intending it for publication. Scriven himself knew deep sorrow — his first fiancée drowned the night before their wedding. A neighbor who visited him during his own illness found the poem; when asked who wrote it, Scriven replied, 'The Lord and I did it between us.' Charles Converse set it to music in 1868.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"What a friend we have in Jesus,\nAll our sins and griefs to bear!\nWhat a privilege to carry\nEverything to God in prayer!\nOh, what peace we often forfeit,\nOh, what needless pain we bear,\nAll because we do not carry\nEverything to God in prayer!"},
+      {type:"verse",label:"Verse 2",text:"Have we trials and temptations?\nIs there trouble anywhere?\nWe should never be discouraged;\nTake it to the Lord in prayer!\nCan we find a friend so faithful\nWho will all our sorrows share?\nJesus knows our every weakness;\nTake it to the Lord in prayer!"},
+      {type:"verse",label:"Verse 3",text:"Are we weak and heavy laden,\nCumbered with a load of care?\nPrecious Savior, still our refuge—\nTake it to the Lord in prayer!\nDo thy friends despise, forsake thee?\nTake it to the Lord in prayer!\nIn His arms He'll take and shield thee;\nThou wilt find a solace there."}
+    ],
+    reflection:"Scriven wrote this for a grieving mother from his own grief. 'Oh, what needless pain we bear, all because we do not carry everything to God in prayer.' How much of your load today have you actually prayed about? The invitation is open. Take it to the Lord.",
+    scriptures:[
+      {ref:"Philippians 4:6-7", text:"'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.'"},
+      {ref:"1 Peter 5:7", text:"'Cast all your anxiety on Him because He cares for you.'"}
+    ]
+  },
+  {
+    id:37, title:"When I Survey the Wondrous Cross", author:"Isaac Watts", year:1707, category:"Worship",
+    snippet:"When I survey the wondrous cross on which the Prince of glory died…",
+    historical:"Written by Isaac Watts in 1707 for a Communion service, this hymn has been called 'the greatest hymn in the English language' by Matthew Arnold. Watts broke from tradition by writing the hymn in the first person, making it deeply personal. Charles Wesley reportedly said he would give up all his hymns to have written it. It was the first hymn to use the word 'survey' — to gaze upon — rather than simply 'see.'",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"When I survey the wondrous cross\nOn which the Prince of glory died,\nMy richest gain I count but loss,\nAnd pour contempt on all my pride."},
+      {type:"verse",label:"Verse 2",text:"Forbid it, Lord, that I should boast,\nSave in the death of Christ my God!\nAll the vain things that charm me most,\nI sacrifice them to His blood."},
+      {type:"verse",label:"Verse 3",text:"See from His head, His hands, His feet,\nSorrow and love flow mingled down!\nDid e'er such love and sorrow meet,\nOr thorns compose so rich a crown?"},
+      {type:"verse",label:"Verse 4",text:"Were the whole realm of nature mine,\nThat were a present far too small;\nLove so amazing, so divine,\nDemands my soul, my life, my all."}
+    ],
+    reflection:"Watts does not merely look at the cross — he surveys it. He gazes long and hard, and what he sees undoes him. When was the last time you really surveyed the cross — not as doctrine but as the place where the Son of God died for you personally? Let it undo you again.",
+    scriptures:[
+      {ref:"Galatians 2:20", text:"'I have been crucified with Christ and I no longer live, but Christ lives in me.'"},
+      {ref:"Romans 5:8", text:"'But God demonstrates His own love for us in this: While we were still sinners, Christ died for us.'"}
+    ]
+  },
+  {
+    id:38, title:"Yield Not to Temptation", author:"Horatio R. Palmer", year:1868, category:"Devotional",
+    snippet:"Yield not to temptation, for yielding is sin; each victory will help you some other to win…",
+    historical:"Horatio R. Palmer wrote both the words and music to this hymn in 1868. He claimed the entire hymn, both text and tune, came to him in a single sitting. The hymn is a practical exhortation to holiness, unusual for hymnody in its direct, almost military-style encouragement. It has been used widely in evangelical youth ministry for over a century.",
+    lyrics:[
+      {type:"verse",label:"Verse 1",text:"Yield not to temptation, for yielding is sin;\nEach victory will help you some other to win;\nFight manfully onward, dark passions subdue;\nLook ever to Jesus, He will carry you through."},
+      {type:"chorus",label:"Chorus",text:"Ask the Savior to help you,\nComfort, strengthen, and keep you;\nHe is willing to aid you,\nHe will carry you through."},
+      {type:"verse",label:"Verse 2",text:"Shun evil companions, bad language disdain;\nGod's name hold in reverence, nor take it in vain;\nBe thoughtful and earnest, kindhearted and true;\nLook ever to Jesus, He will carry you through."},
+      {type:"verse",label:"Verse 3",text:"To him that o'ercometh, God giveth a crown;\nThrough faith we shall conquer, though often cast down;\nHe who is our Savior our strength will renew;\nLook ever to Jesus, He will carry you through."}
+    ],
+    reflection:"Every small victory in spiritual life makes the next one easier. Every surrender to temptation makes the next one harder. Palmer's hymn is a battle cry for daily holiness — not in our own strength but by looking ever to Jesus, who has never lost a battle.",
+    scriptures:[
+      {ref:"1 Corinthians 10:13", text:"'No temptation has overtaken you except what is common to mankind. And God is faithful; He will not let you be tempted beyond what you can bear.'"},
+      {ref:"Revelation 2:7", text:"'To the one who is victorious, I will give the right to eat from the tree of life.'"}
+    ]
+  }
+];
+
+// Add total count
+document.getElementById('statTotal').textContent = HYMNS.length + '+';
+
+// ===================== STATE =====================
+let currentFilter = 'All';
+let currentView = 'grid';
+let currentAlpha = 'All';
+let currentHymnIndex = 0;
+let audioCtx = null;
+let audioPlaying = false;
+let currentHymnData = null;
+
+// ===================== DAILY HYMN =====================
+function getDailyHymn() {
+  const day = new Date().getDate();
+  return HYMNS[day % HYMNS.length];
+}
+
+function showHymnOfDay() {
+  const h = getDailyHymn();
+  currentHymnData = h;
+  document.getElementById('dh-title').textContent = h.title;
+  document.getElementById('dh-author').textContent = '✦ ' + h.author;
+  const firstVerse = h.lyrics.find(l => l.type === 'verse');
+  if (firstVerse) {
+    document.getElementById('dh-verse').textContent = firstVerse.text.split('\n').slice(0,2).join('\n') + '…';
+  }
+  document.getElementById('dh-year').textContent = '📅 ' + h.year;
+  document.getElementById('dh-cat').textContent = '🎵 ' + h.category;
+}
+showHymnOfDay();
+
+function openDailyHymn() {
+  openHymnModal(getDailyHymn());
+}
+
+// ===================== TICKER =====================
+function buildTicker() {
+  const track = document.getElementById('tickerTrack');
+  const items = [...HYMNS, ...HYMNS].map(h =>
+    `<div class="ticker-item" onclick="openHymnModal(getHymnById(${h.id}))">${h.title} <span>— ${h.author}</span></div>`
+  ).join('');
+  track.innerHTML = items;
+}
+buildTicker();
+
+function getHymnById(id) { return HYMNS.find(h => h.id === id); }
+
+// ===================== PAGES =====================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'library') renderHymns();
+}
+
+function setActive(el) {
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ===================== LIBRARY =====================
+function buildAlphaNav() {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const existingLetters = new Set(HYMNS.map(h => h.title.replace(/^(A|An|The)\s+/i,'')[0].toUpperCase()));
+  const nav = document.getElementById('alphaNav');
+  nav.innerHTML = '<button class="alpha-btn active" onclick="filterAlpha(\'All\',this)">All</button>' +
+    letters.map(l => `<button class="alpha-btn${existingLetters.has(l)?'':' disabled'}" ${existingLetters.has(l)?`onclick="filterAlpha('${l}',this)"`:' disabled'}>${l}</button>`).join('');
+}
+buildAlphaNav();
+
+function filterAlpha(letter, btn) {
+  currentAlpha = letter;
+  document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderHymns();
+}
+
+function filterCategory(cat, btn) {
+  currentFilter = cat;
+  if (btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderHymns();
+  if (cat !== 'All') showToast('Showing ' + cat + ' hymns');
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearBtn').style.display = 'none';
+  renderHymns();
+}
+
+function filterHymns() {
+  const val = document.getElementById('searchInput').value;
+  document.getElementById('clearBtn').style.display = val ? 'block' : 'none';
+  renderHymns();
+}
+
+function setView(v) {
+  currentView = v;
+  const grid = document.getElementById('hymnGrid');
+  grid.classList.toggle('list-view', v === 'list');
+  document.getElementById('btnGrid').classList.toggle('active', v === 'grid');
+  document.getElementById('btnList').classList.toggle('active', v === 'list');
+}
+
+function getSortTitle(h) {
+  return h.title.replace(/^(A|An|The)\s+/i, '');
+}
+
+function renderHymns() {
+  const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  const grid = document.getElementById('hymnGrid');
+
+  let filtered = HYMNS.filter(h => {
+    const matchCat = currentFilter === 'All' || h.category === currentFilter;
+    const matchAlpha = currentAlpha === 'All' || getSortTitle(h)[0].toUpperCase() === currentAlpha;
+    const matchSearch = !query || h.title.toLowerCase().includes(query) || h.author.toLowerCase().includes(query);
+    return matchCat && matchAlpha && matchSearch;
+  });
+
+  filtered.sort((a, b) => getSortTitle(a).localeCompare(getSortTitle(b)));
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-results">No hymns found. Try adjusting your search or filter.</div>';
+    return;
+  }
+
+  if (currentAlpha === 'All' && !query && currentFilter === 'All') {
+    let html = '';
+    let lastLetter = '';
+    filtered.forEach((h, i) => {
+      const letter = getSortTitle(h)[0].toUpperCase();
+      if (letter !== lastLetter) {
+        if (lastLetter) html += '</div>';
+        html += `<div class="alpha-section-title" id="alpha-${letter}">${letter}</div><div class="temp-alpha-grid" style="max-width:1100px;margin:0 auto;padding:0 20px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;">`;
+        lastLetter = letter;
+      }
+      html += buildCard(h, i + 1);
+    });
+    if (lastLetter) html += '</div>';
+    grid.innerHTML = html;
+    if (currentView === 'list') grid.querySelectorAll('.temp-alpha-grid').forEach(g => g.style.gridTemplateColumns = '1fr');
+  } else {
+    grid.innerHTML = filtered.map((h, i) => buildCard(h, i + 1)).join('');
+  }
+}
+
+function buildCard(h, num) {
+  return `<div class="hymn-card" onclick="openHymnModal(getHymnById(${h.id}))">
+    <div class="hymn-card-num">No. ${num} · ${h.year}</div>
+    <div class="hymn-card-info">
+      <div class="hymn-card-title">${h.title}</div>
+      <div class="hymn-card-author">${h.author}</div>
+      <div class="hymn-card-snippet">${h.snippet}</div>
+    </div>
+    <div class="hymn-card-tags">
+      <span class="hymn-card-tag">${h.category}</span>
+    </div>
+  </div>`;
+}
+
+// ===================== MODAL =====================
+function openHymnModal(h) {
+  if (!h) return;
+  currentHymnData = h;
+  document.getElementById('m-num').textContent = '✦ Hymn · ' + h.year;
+  document.getElementById('m-title').textContent = h.title;
+  document.getElementById('m-author').textContent = 'Words by ' + h.author;
+  document.getElementById('m-meta').innerHTML =
+    `<span class="modal-meta-tag">${h.category}</span>
+     <span class="modal-meta-tag">Written ${h.year}</span>`;
+  document.getElementById('m-audio-title').textContent = h.title;
+
+  let lyricsHTML = h.lyrics.map(block => {
+    if (block.type === 'chorus') {
+      return `<div class="chorus-block"><div class="chorus-label">${block.label}</div><div class="chorus-text">${block.text}</div></div>`;
+    }
+    return `<div class="verse-block"><div class="verse-label">${block.label}</div><div class="verse-text">${block.text}</div></div>`;
+  }).join('');
+
+  let scripturesHTML = h.scriptures.map(s =>
+    `<li><span class="scripture-ref">${s.ref}:</span> ${s.text}</li>`
+  ).join('');
+
+  document.getElementById('m-body').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-label">Historical Background</div>
+      <div class="historical-bg"><span class="year-written">Written ${h.year}.</span> ${h.historical}</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Full Lyrics</div>
+      <div class="lyrics-container">${lyricsHTML}</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Devotional Reflection</div>
+      <div class="reflection-box"><p class="reflection-text">${h.reflection}</p></div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Scripture References</div>
+      <ul class="scripture-list">${scripturesHTML}</ul>
+    </div>
+  `;
+  document.getElementById('hymnModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('hymnModal').classList.remove('open');
+  document.body.style.overflow = '';
+  stopTone();
+}
+
+document.getElementById('hymnModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ===================== AUDIO (Web Audio API) =====================
+const HYMN_NOTES = {
+  'Amazing Grace': [264, 330, 396, 330, 396, 440, 396, 330, 264],
+  'default': [261.63, 329.63, 392, 329.63, 261.63, 329.63, 392, 440, 392]
+};
+
+function playTone() {
+  if (audioPlaying) { stopTone(); return; }
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = HYMN_NOTES[currentHymnData?.title] || HYMN_NOTES['default'];
+    let time = audioCtx.currentTime;
+    const bar = document.getElementById('audioBar');
+    audioPlaying = true;
+
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, time + i * 0.4);
+      gain.gain.linearRampToValueAtTime(0.25, time + i * 0.4 + 0.05);
+      gain.gain.linearRampToValueAtTime(0, time + i * 0.4 + 0.35);
+      osc.start(time + i * 0.4);
+      osc.stop(time + i * 0.4 + 0.4);
+    });
+
+    const total = notes.length * 400;
+    const start = Date.now();
+    const prog = setInterval(() => {
+      const pct = Math.min(((Date.now() - start) / total) * 100, 100);
+      if (bar) bar.style.width = pct + '%';
+      if (pct >= 100) { clearInterval(prog); audioPlaying = false; if (bar) bar.style.width = '0%'; }
+    }, 50);
+
+    showToast('♪ Playing melody…');
+  } catch(e) { showToast('Audio not supported in this browser'); }
+}
+
+function stopTone() {
+  if (audioCtx) { try { audioCtx.close(); } catch(e){} audioCtx = null; }
+  audioPlaying = false;
+  const bar = document.getElementById('audioBar');
+  if (bar) bar.style.width = '0%';
+}
+
+// ===================== UTILS =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTopBtn');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// keyboard close
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// expose helpers globally
+window.showPage = showPage;
+window.setActive = setActive;
+window.toggleMenu = toggleMenu;
+window.filterCategory = filterCategory;
+window.filterAlpha = filterAlpha;
+window.filterHymns = filterHymns;
+window.clearSearch = clearSearch;
+window.setView = setView;
+window.openHymnModal = openHymnModal;
+window.openDailyHymn = openDailyHymn;
+window.closeModal = closeModal;
+window.playTone = playTone;
+window.showHymnOfDay = showHymnOfDay;
+window.getHymnById = getHymnById;
+</script>
+</body>
+</html>

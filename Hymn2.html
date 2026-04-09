@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Christian Hymns — Ancient & Modern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-pale: #f5e9cc;
+  --cream: #faf6ef;
+  --parchment: #f2ead8;
+  --ink: #1a1208;
+  --ink-mid: #3d2e0e;
+  --ink-soft: #6b5a3a;
+  --burgundy: #6b1a2e;
+  --burgundy-light: #9b2a42;
+  --navy: #0d1f3c;
+  --navy-mid: #1a3560;
+  --bg-dark: #0d0a06;
+  --bg-section: #f7f1e5;
+  --border: rgba(201,168,76,0.3);
+  --shadow: rgba(26,18,8,0.15);
+  --hero-h: 100svh;
+  --nav-h: 64px;
+  --radius: 4px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: var(--bg-dark);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  background: rgba(13,10,6,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+nav.scrolled {
+  background: rgba(13,10,6,0.98);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.nav-logo-cross {
+  width: 28px; height: 28px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.nav-logo-text {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.nav-logo-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: rgba(201,168,76,0.6);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color var(--transition);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-subscribe-btn {
+  background: var(--gold) !important;
+  color: var(--ink) !important;
+  padding: 8px 18px;
+  border-radius: 2px;
+  font-size: 0.72rem !important;
+}
+
+.nav-subscribe-btn:hover { background: var(--gold-light) !important; }
+.nav-subscribe-btn::after { display: none !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--gold);
+  transition: all var(--transition);
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-h); left: 0; right: 0;
+  background: rgba(13,10,6,0.98);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  z-index: 999;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ===== HERO ===== */
+#hero {
+  position: relative;
+  height: var(--hero-h);
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(to bottom, rgba(13,10,6,0.45) 0%, rgba(13,10,6,0.3) 40%, rgba(13,10,6,0.7) 80%, rgba(13,10,6,0.95) 100%),
+    url('https://images.unsplash.com/photo-1548625149-720134d31b0d?w=1600&q=80') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.12); }
+}
+
+.hero-overlay-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(201,168,76,0.06) 1px, transparent 0);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.5);
+  padding: 6px 16px;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s both;
+}
+
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+  animation: fadeInUp 0.8s 0.15s both;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.hero-verse {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: rgba(245,233,204,0.75);
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.8s 0.3s both;
+}
+
+/* ===== HYMN CAROUSEL ===== */
+.hymn-carousel-wrap {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(13,10,6,0.88);
+  border-top: 1px solid rgba(201,168,76,0.25);
+  padding: 0;
+  overflow: hidden;
+  height: 140px;
+}
+
+.carousel-label {
+  position: absolute;
+  top: 0; left: 0;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  font-weight: 600;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.carousel-track-outer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding-left: 130px;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 0;
+  animation: scrollLeft 60s linear infinite;
+  white-space: nowrap;
+}
+
+.carousel-track:hover { animation-play-state: paused; }
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.carousel-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2.5rem;
+  border-right: 1px solid rgba(201,168,76,0.2);
+  min-width: 320px;
+  cursor: pointer;
+  transition: background var(--transition);
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.carousel-item:hover { background: rgba(201,168,76,0.08); }
+
+.carousel-item-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.carousel-item-text { flex: 1; min-width: 0; }
+
+.carousel-hymn-number {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.carousel-hymn-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.carousel-hymn-meta {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  font-style: italic;
+  font-family: 'EB Garamond', serif;
+}
+
+.carousel-play-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.carousel-play-btn:hover {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.carousel-play-btn svg { width: 12px; height: 12px; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TODAY'S HYMN SECTION ===== */
+#todays-hymn {
+  background: var(--cream);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem auto;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  width: 60px; height: 1px;
+  background: var(--border);
+}
+
+.section-divider-cross {
+  width: 16px; height: 16px;
+  color: var(--gold);
+}
+
+.todays-hymn-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(26,18,8,0.08);
+}
+
+.todays-hymn-header {
+  background: var(--navy);
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.todays-hymn-number {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: rgba(201,168,76,0.7);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.todays-hymn-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.todays-hymn-author {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(245,233,204,0.6);
+}
+
+.todays-audio-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 2px;
+  padding: 10px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--transition);
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+}
+
+.todays-audio-btn:hover { background: var(--gold-light); }
+
+.todays-audio-btn svg { width: 14px; height: 14px; }
+
+.todays-hymn-body { padding: 2.5rem; }
+
+.hymn-stanzas { display: flex; flex-direction: column; gap: 1.8rem; }
+
+.hymn-stanza {}
+
+.stanza-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.stanza-lines {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--ink-mid);
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.stanza-lines em { font-style: italic; color: var(--ink-soft); }
+
+.hymn-chorus {
+  background: var(--parchment);
+  border-left: 3px solid var(--gold);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 0.25rem 0;
+}
+
+.hymn-chorus .stanza-num { color: var(--burgundy); }
+
+.hymn-reference {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ref-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.ref-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.ref-tag {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--navy-mid);
+  background: rgba(26,53,96,0.08);
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(26,53,96,0.15);
+}
+
+/* ===== HYMN LIBRARY ===== */
+#hymn-library {
+  background: var(--bg-section);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem);
+}
+
+.library-controls {
+  max-width: 1100px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 11px 16px 11px 42px;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: var(--radius);
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.search-box input:focus { border-color: var(--gold); }
+
+.search-box svg {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  width: 16px; height: 16px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.alpha-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+}
+
+.alpha-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(201,168,76,0.3);
+  background: #fff;
+  color: var(--ink-mid);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.alpha-btn:hover, .alpha-btn.active {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.alpha-btn.all-btn { width: auto; padding: 0 10px; letter-spacing: 0.1em; }
+
+.hymn-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1px;
+  background: rgba(201,168,76,0.2);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hymn-card {
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  transition: background var(--transition);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  position: relative;
+}
+
+.hymn-card:hover { background: var(--parchment); }
+
+.hymn-card-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  flex-shrink: 0;
+  padding-top: 3px;
+  min-width: 36px;
+}
+
+.hymn-card-info { flex: 1; min-width: 0; }
+
+.hymn-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+
+.hymn-card-author {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-family: 'EB Garamond', serif;
+}
+
+.hymn-card-arrow {
+  width: 16px; height: 16px;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity var(--transition);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.hymn-card:hover .hymn-card-arrow { opacity: 1; }
+
+/* ===== HYMN MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,10,6,0.75);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  background: var(--cream);
+  border-radius: var(--radius);
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalIn 0.3s ease;
+  margin: auto;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  background: var(--navy);
+  padding: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: background var(--transition);
+  line-height: 1;
+}
+
+.modal-close:hover { background: rgba(255,255,255,0.2); }
+
+.modal-body { padding: 2rem; }
+
+/* ===== ABOUT / SUBSCRIBE ===== */
+#subscribe {
+  background: var(--navy);
+  padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.subscribe-inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.subscribe-inner .section-title { color: var(--cream); }
+.subscribe-inner .section-eyebrow { color: var(--gold); }
+
+.subscribe-inner p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  color: rgba(245,233,204,0.7);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.subscribe-form input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 18px;
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.06);
+  color: var(--cream);
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.subscribe-form input::placeholder { color: rgba(245,233,204,0.35); }
+.subscribe-form input:focus { border-color: var(--gold); }
+
+.subscribe-form button {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background var(--transition);
+}
+
+.subscribe-form button:hover { background: var(--gold-light); }
+
+#about {
+  background: var(--bg-dark);
+  padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+}
+
+.about-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-inner .section-title { color: var(--cream); }
+.about-inner .section-eyebrow { color: var(--gold); }
+
+.about-inner p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  color: rgba(245,233,204,0.65);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+.about-inner p strong { color: var(--gold); font-weight: 500; }
+
+.about-verse {
+  display: inline-block;
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 1.25rem 2rem;
+  margin: 1.5rem 0;
+  border-radius: var(--radius);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: rgba(245,233,204,0.8);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.about-verse cite {
+  display: block;
+  font-style: normal;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-top: 0.75rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: rgba(0,0,0,0.4);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  text-align: center;
+}
+
+footer p {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.6;
+}
+
+footer p span { color: var(--gold); }
+
+/* ===== AUDIO PLAYER TOAST ===== */
+.audio-toast {
+  position: fixed;
+  bottom: 1.5rem; right: 1.5rem;
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  min-width: 260px;
+  max-width: 340px;
+  z-index: 3000;
+  transform: translateY(120%);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.audio-toast.show { transform: translateY(0); }
+
+.audio-toast-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-toast-meta {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: rgba(245,233,204,0.5);
+  margin-bottom: 0.75rem;
+  font-family: 'EB Garamond', serif;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.audio-play-main {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+.audio-play-main:hover { background: var(--gold-light); }
+.audio-play-main svg { width: 14px; height: 14px; }
+
+.audio-progress {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+}
+
+.audio-progress-bar {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.5s linear;
+  animation: progress 30s linear infinite;
+}
+
+@keyframes progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.audio-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px;
+  transition: color var(--transition);
+}
+
+.audio-close:hover { color: #fff; }
+
+/* ===== NO RESULTS ===== */
+.no-results {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 3rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .todays-hymn-header { flex-direction: column; }
+  .library-controls { flex-direction: column; }
+  .modal-box { max-height: 95vh; }
+}
+
+@media (max-width: 480px) {
+  .alpha-btn { width: 28px; height: 28px; font-size: 0.62rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <svg class="nav-logo-cross" viewBox="0 0 28 28" fill="none">
+      <rect x="11" y="2" width="6" height="24" rx="1" fill="currentColor"/>
+      <rect x="2" y="9" width="24" height="6" rx="1" fill="currentColor"/>
+    </svg>
+    <div>
+      <span class="nav-logo-text">Daily Hymns</span>
+      <span class="nav-logo-sub">Ancient &amp; Modern</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hymn-library">Hymn Library</a></li>
+    <li><a href="#todays-hymn">Today's Hymn</a></li>
+    <li><a href="#subscribe" class="nav-subscribe-btn">Subscribe</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hymn-library" onclick="closeMobile()">Hymn Library</a>
+  <a href="#todays-hymn" onclick="closeMobile()">Today's Hymn</a>
+  <a href="#subscribe" onclick="closeMobile()">Subscribe</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Ancient &amp; Modern Hymns</div>
+    <h1 class="hero-title">Lift Your Voice<br>In Sacred Song</h1>
+    <p class="hero-verse">"Sing psalms and hymns and spiritual songs, with thankfulness in your hearts to God."<br><em>— Colossians 3:16</em></p>
+  </div>
+  <!-- Hymn Carousel -->
+  <div class="hymn-carousel-wrap">
+    <div class="carousel-label">Featured Hymns</div>
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TODAY'S HYMN ===== -->
+<section id="todays-hymn">
+  <div class="section-header">
+    <span class="section-eyebrow">Daily Devotion</span>
+    <h2 class="section-title">Today's Hymn</h2>
+    <div class="section-divider">
+      <svg class="section-divider-cross" viewBox="0 0 16 16" fill="none">
+        <rect x="6" y="0" width="4" height="16" rx="1" fill="currentColor"/>
+        <rect x="0" y="5" width="16" height="4" rx="1" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+  <div class="todays-hymn-card" id="todaysHymnCard">
+    <!-- Filled by JS -->
+  </div>
+</section>
+
+<!-- ===== HYMN LIBRARY ===== -->
+<section id="hymn-library">
+  <div class="section-header">
+    <span class="section-eyebrow">Browse &amp; Search</span>
+    <h2 class="section-title">Hymn Library</h2>
+    <div class="section-divider">
+      <svg class="section-divider-cross" viewBox="0 0 16 16" fill="none">
+        <rect x="6" y="0" width="4" height="16" rx="1" fill="currentColor"/>
+        <rect x="0" y="5" width="16" height="4" rx="1" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+  <div class="library-controls">
+    <div class="search-box">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="9" r="6"/><path d="m15 15 3 3"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search hymns, authors, keywords…" oninput="filterHymns()">
+    </div>
+  </div>
+  <div class="alpha-filter" id="alphaFilter"></div>
+  <div class="hymn-grid" id="hymnGrid"></div>
+</section>
+
+<!-- ===== SUBSCRIBE ===== -->
+<section id="subscribe">
+  <div class="subscribe-inner">
+    <span class="section-eyebrow">Stay Connected</span>
+    <h2 class="section-title">Daily Hymn in Your Inbox</h2>
+    <p>Receive a carefully chosen hymn each morning — complete with stanzas, historical notes, and Scripture references — to begin your day in worship.</p>
+    <form class="subscribe-form" onsubmit="return handleSubscribe(event)">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-inner">
+    <span class="section-eyebrow">Our Mission</span>
+    <h2 class="section-title" style="color:var(--cream)">About Daily Hymns</h2>
+    <div class="section-divider" style="justify-content:center;margin:1rem 0 1.5rem">
+      <svg class="section-divider-cross" viewBox="0 0 16 16" fill="none" style="color:var(--gold)">
+        <rect x="6" y="0" width="4" height="16" rx="1" fill="currentColor"/>
+        <rect x="0" y="5" width="16" height="4" rx="1" fill="currentColor"/>
+      </svg>
+    </div>
+    <p>Daily Christian Hymns is a devotional resource dedicated to preserving and sharing the <strong>rich heritage of sacred hymnody</strong> — from the earliest plainsong of the ancient Church to the beloved modern congregational songs of today.</p>
+    <blockquote class="about-verse">
+      "Speaking to one another in psalms and hymns and spiritual songs, singing and making melody to the Lord with your heart."
+      <cite>Ephesians 5:19</cite>
+    </blockquote>
+    <p>Our collection draws from <strong>Hymns Ancient &amp; Modern</strong> and other treasured hymnals, presenting every hymn with its full stanzas, author attribution, year of composition, and relevant Scripture passages. Each day, a new hymn is featured for personal devotion, family worship, or congregational use.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 Daily Christian Hymns — Ancient &amp; Modern &nbsp;|&nbsp; <span>"Sing to the Lord a new song" — Psalm 96:1</span></p>
+</footer>
+
+<!-- ===== HYMN MODAL ===== -->
+<div class="modal-overlay" id="hymnModal" onclick="closeModalOnBg(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header" id="modalHeader"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== AUDIO TOAST ===== -->
+<div class="audio-toast" id="audioToast">
+  <div class="audio-toast-title" id="audioTitle">Abide with Me</div>
+  <div class="audio-toast-meta" id="audioMeta">H.F. Lyte, 1847</div>
+  <div class="audio-controls">
+    <button class="audio-play-main" id="audioPlayBtn" onclick="toggleAudio()">
+      <svg id="playIcon" viewBox="0 0 14 14" fill="currentColor"><path d="M3 2l9 5-9 5V2z"/></svg>
+    </button>
+    <div class="audio-progress" onclick="seekAudio(event)">
+      <div class="audio-progress-bar" id="audioBar"></div>
+    </div>
+    <button class="audio-close" onclick="closeAudio()">✕</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   HYMN DATA — 50 Hymns A–Z (Ancient & Modern Collection)
+   ============================================================ */
+const HYMNS = [
+  {
+    id:1, title:"Abide with Me", author:"Henry F. Lyte", year:1847,
+    ref:["Psalm 23:4","Luke 24:29","John 15:4"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Abide with me; fast falls the eventide;\nThe darkness deepens; Lord, with me abide;\nWhen other helpers fail and comforts flee,\nHelp of the helpless, O abide with me."},
+      {type:"verse",num:2,lines:"Swift to its close ebbs out life's little day;\nEarth's joys grow dim, its glories pass away;\nChange and decay in all around I see;\nO Thou who changest not, abide with me."},
+      {type:"verse",num:3,lines:"I need Thy presence every passing hour;\nWhat but Thy grace can foil the tempter's power?\nWho, like Thyself, my guide and stay can be?\nThrough cloud and sunshine, Lord, abide with me."},
+      {type:"verse",num:4,lines:"I fear no foe, with Thee at hand to bless;\nIlls have no weight, and tears no bitterness;\nWhere is death's sting? Where, grave, thy victory?\nI triumph still, if Thou abide with me."},
+      {type:"verse",num:5,lines:"Hold Thou Thy cross before my closing eyes;\nShine through the gloom and point me to the skies;\nHeaven's morning breaks, and earth's vain shadows flee;\nIn life, in death, O Lord, abide with me."}
+    ]
+  },
+  {
+    id:2, title:"All Creatures of Our God and King", author:"St. Francis of Assisi (tr. W.H. Draper)", year:1225,
+    ref:["Psalm 148","Daniel 3:57-88","Revelation 5:13"],
+    stanzas:[
+      {type:"verse",num:1,lines:"All creatures of our God and King,\nLift up your voice and with us sing,\nAlleluia! Alleluia!\nThou burning sun with golden beam,\nThou silver moon with softer gleam!"},
+      {type:"chorus",num:0,lines:"O praise Him! O praise Him!\nAlleluia! Alleluia! Alleluia!"},
+      {type:"verse",num:2,lines:"Thou rushing wind that art so strong,\nYe clouds that sail in heaven along,\nO praise Him! Alleluia!\nThou rising morn, in praise rejoice,\nYe lights of evening, find a voice!"},
+      {type:"verse",num:3,lines:"Thou flowing water, pure and clear,\nMake music for thy Lord to hear,\nAlleluia! Alleluia!\nThou fire so masterful and bright,\nThat givest man both warmth and light."},
+      {type:"verse",num:4,lines:"And all ye men of tender heart,\nForgiving others, take your part,\nO sing ye! Alleluia!\nYe who long pain and sorrow bear,\nPraise God and on Him cast your care!"}
+    ]
+  },
+  {
+    id:3, title:"All Hail the Power of Jesus' Name", author:"Edward Perronet", year:1779,
+    ref:["Philippians 2:9-11","Revelation 19:12","Psalm 47:2"],
+    stanzas:[
+      {type:"verse",num:1,lines:"All hail the power of Jesus' Name!\nLet angels prostrate fall;\nBring forth the royal diadem,\nAnd crown Him Lord of all."},
+      {type:"verse",num:2,lines:"Ye chosen seed of Israel's race,\nYe ransomed from the fall,\nHail Him who saves you by His grace,\nAnd crown Him Lord of all."},
+      {type:"verse",num:3,lines:"Let every kindred, every tribe,\nOn this terrestrial ball,\nTo Him all majesty ascribe,\nAnd crown Him Lord of all."},
+      {type:"verse",num:4,lines:"O that with yonder sacred throng\nWe at His feet may fall!\nWe'll join the everlasting song,\nAnd crown Him Lord of all."}
+    ]
+  },
+  {
+    id:4, title:"Amazing Grace", author:"John Newton", year:1772,
+    ref:["Ephesians 2:8","Luke 15:32","1 Timothy 1:14"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Amazing grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found;\nWas blind, but now I see."},
+      {type:"verse",num:2,lines:"'Twas grace that taught my heart to fear,\nAnd grace my fears relieved;\nHow precious did that grace appear\nThe hour I first believed."},
+      {type:"verse",num:3,lines:"Through many dangers, toils and snares,\nI have already come;\n'Tis grace hath brought me safe thus far,\nAnd grace will lead me home."},
+      {type:"verse",num:4,lines:"The Lord has promised good to me,\nHis Word my hope secures;\nHe will my shield and portion be,\nAs long as life endures."},
+      {type:"verse",num:5,lines:"When we've been there ten thousand years,\nBright shining as the sun,\nWe've no less days to sing God's praise\nThan when we'd first begun."}
+    ]
+  },
+  {
+    id:5, title:"Be Thou My Vision", author:"Ancient Irish (tr. Mary Byrne)", year:700,
+    ref:["Psalm 16:8","Deuteronomy 6:5","Matthew 6:33"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Be Thou my Vision, O Lord of my heart;\nNaught be all else to me, save that Thou art;\nThou my best thought, by day or by night,\nWaking or sleeping, Thy presence my light."},
+      {type:"verse",num:2,lines:"Be Thou my Wisdom, and Thou my true Word;\nI ever with Thee and Thou with me, Lord;\nThou my great Father, I Thy true son;\nThou in me dwelling, and I with Thee one."},
+      {type:"verse",num:3,lines:"Be Thou my battle Shield, Sword for the fight;\nBe Thou my Dignity, Thou my Delight;\nThou my soul's Shelter, Thou my high Tower:\nRaise Thou me heavenward, O Power of my power."},
+      {type:"verse",num:4,lines:"High King of Heaven, my victory won,\nMay I reach Heaven's joys, O bright Heaven's Sun!\nHeart of my own heart, whatever befall,\nStill be my Vision, O Ruler of all."}
+    ]
+  },
+  {
+    id:6, title:"Blessed Assurance", author:"Fanny Crosby", year:1873,
+    ref:["Romans 8:16","Hebrews 10:22","1 John 5:13"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Blessed assurance, Jesus is mine!\nO what a foretaste of glory divine!\nHeir of salvation, purchase of God,\nBorn of His Spirit, washed in His blood."},
+      {type:"chorus",num:0,lines:"This is my story, this is my song,\nPraising my Saviour all the day long;\nThis is my story, this is my song,\nPraising my Saviour all the day long."},
+      {type:"verse",num:2,lines:"Perfect submission, perfect delight,\nVisions of rapture now burst on my sight;\nAngels descending bring from above\nEchoes of mercy, whispers of love."},
+      {type:"verse",num:3,lines:"Perfect submission, all is at rest,\nI in my Saviour am happy and blest;\nWatching and waiting, looking above,\nFilled with His goodness, lost in His love."}
+    ]
+  },
+  {
+    id:7, title:"Come, Thou Fount of Every Blessing", author:"Robert Robinson", year:1758,
+    ref:["Deuteronomy 8:17","Psalm 103:2","1 Samuel 7:12"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Come, Thou Fount of every blessing,\nTune my heart to sing Thy grace;\nStreams of mercy, never ceasing,\nCall for songs of loudest praise."},
+      {type:"verse",num:2,lines:"Here I raise mine Ebenezer;\nHither by Thy help I'm come;\nAnd I hope, by Thy good pleasure,\nSafely to arrive at home."},
+      {type:"verse",num:3,lines:"O to grace how great a debtor\nDaily I'm constrained to be!\nLet Thy grace, Lord, like a fetter,\nBind my wandering heart to Thee."},
+      {type:"verse",num:4,lines:"Prone to wander, Lord, I feel it,\nProne to leave the God I love;\nHere's my heart, O take and seal it,\nSeal it for Thy courts above."}
+    ]
+  },
+  {
+    id:8, title:"Crown Him with Many Crowns", author:"Matthew Bridges & Godfrey Thring", year:1851,
+    ref:["Revelation 19:12","Philippians 2:9","Hebrews 2:9"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Crown Him with many crowns,\nThe Lamb upon His throne;\nHark! how the heavenly anthem drowns\nAll music but its own."},
+      {type:"verse",num:2,lines:"Crown Him the Lord of life,\nWho triumphed o'er the grave,\nAnd rose victorious in the strife\nFor those He came to save."},
+      {type:"verse",num:3,lines:"Crown Him the Lord of peace,\nWhose power a sceptre sways\nFrom pole to pole, that wars may cease,\nAbsorbed in prayer and praise."},
+      {type:"verse",num:4,lines:"Crown Him the Lord of years,\nThe Potentate of time,\nCreator of the rolling spheres,\nIneffably sublime."}
+    ]
+  },
+  {
+    id:9, title:"Day by Day", author:"Lina Sandell Berg", year:1865,
+    ref:["Lamentations 3:22-23","Psalm 68:19","Matthew 6:34"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Day by day and with each passing moment,\nStrength I find to meet my trials here;\nTrusting in my Father's wise bestowment,\nI've no cause for worry or for fear."},
+      {type:"verse",num:2,lines:"Every day the Lord Himself is near me\nWith a special mercy for each hour;\nAll my cares He fain would bear and cheer me,\nHe whose name is Counsellor and Power."},
+      {type:"verse",num:3,lines:"Help me then in every tribulation\nSo to trust Thy promises, O Lord,\nThat I lose not faith's sweet consolation\nOffered me within Thy holy Word."}
+    ]
+  },
+  {
+    id:10, title:"Dear Lord and Father of Mankind", author:"John Greenleaf Whittier", year:1872,
+    ref:["1 Kings 19:12","Matthew 11:29","Philippians 4:7"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Dear Lord and Father of mankind,\nForgive our foolish ways;\nRe-clothe us in our rightful mind,\nIn purer lives Thy service find,\nIn deeper reverence, praise."},
+      {type:"verse",num:2,lines:"In simple trust like theirs who heard,\nBeside the Syrian sea,\nThe gracious calling of the Lord,\nLet us, like them, without a word,\nRise up and follow Thee."},
+      {type:"verse",num:3,lines:"O Sabbath rest by Galilee,\nO calm of hills above,\nWhere Jesus knelt to share with Thee\nThe silence of eternity,\nInterpreted by love!"},
+      {type:"verse",num:4,lines:"Breathe through the heats of our desire\nThy coolness and Thy balm;\nLet sense be dumb, let flesh retire;\nSpeak through the earthquake, wind, and fire,\nO still, small voice of calm."}
+    ]
+  },
+  {
+    id:11, title:"Eternal Father, Strong to Save", author:"William Whiting", year:1860,
+    ref:["Psalm 107:23-30","Mark 4:39","Acts 27:25"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Eternal Father, strong to save,\nWhose arm hath bound the restless wave,\nWho bidd'st the mighty ocean deep\nIts own appointed limits keep;\nO hear us when we cry to Thee,\nFor those in peril on the sea!"},
+      {type:"verse",num:2,lines:"O Christ! Whose voice the waters heard\nAnd hushed their raging at Thy word,\nWho walkedst on the foaming deep,\nAnd calm amidst its rage didst sleep;\nO hear us when we cry to Thee,\nFor those in peril on the sea!"},
+      {type:"verse",num:3,lines:"O Holy Spirit! Who didst brood\nUpon the chaos dark and rude,\nAnd bid its angry tumult cease,\nAnd give, for wild confusion, peace;\nO hear us when we cry to Thee,\nFor those in peril on the sea!"}
+    ]
+  },
+  {
+    id:12, title:"Fairest Lord Jesus", author:"Anonymous (Silesian Hymn)", year:1677,
+    ref:["Song of Solomon 5:10","Revelation 1:17","Colossians 1:15"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Fairest Lord Jesus,\nRuler of all nature,\nO Thou of God and man the Son,\nThee will I cherish, Thee will I honour,\nThou my soul's glory, joy, and crown."},
+      {type:"verse",num:2,lines:"Fair are the meadows,\nFairer still the woodlands,\nRobed in the blooming garb of spring;\nJesus is fairer, Jesus is purer,\nWho makes the woeful heart to sing."},
+      {type:"verse",num:3,lines:"Fair is the sunshine,\nFairer still the moonlight,\nAnd all the twinkling starry host;\nJesus shines brighter, Jesus shines purer\nThan all the angels heaven can boast."}
+    ]
+  },
+  {
+    id:13, title:"For All the Saints", author:"William W. How", year:1864,
+    ref:["Hebrews 12:1","Revelation 7:9-17","1 Corinthians 15:57"],
+    stanzas:[
+      {type:"verse",num:1,lines:"For all the saints, who from their labours rest,\nWho Thee by faith before the world confessed,\nThy Name, O Jesus, be forever blessed.\nAlleluia, Alleluia!"},
+      {type:"verse",num:2,lines:"Thou wast their Rock, their Fortress and their Might;\nThou, Lord, their Captain in the well-fought fight;\nThou, in the darkness drear, their one true Light.\nAlleluia, Alleluia!"},
+      {type:"verse",num:3,lines:"O may Thy soldiers, faithful, true and bold,\nFight as the saints who nobly fought of old,\nAnd win with them the victor's crown of gold.\nAlleluia, Alleluia!"},
+      {type:"verse",num:4,lines:"From earth's wide bounds, from ocean's farthest coast,\nThrough gates of pearl streams in the countless host,\nSinging to Father, Son and Holy Ghost.\nAlleluia, Alleluia!"}
+    ]
+  },
+  {
+    id:14, title:"God of Our Fathers", author:"Daniel C. Roberts", year:1876,
+    ref:["Deuteronomy 10:17","Psalm 90:1","2 Chronicles 7:14"],
+    stanzas:[
+      {type:"verse",num:1,lines:"God of our fathers, whose almighty hand\nLeads forth in beauty all the starry band\nOf shining worlds in splendour through the skies,\nOur grateful songs before Thy throne arise."},
+      {type:"verse",num:2,lines:"Thy love divine hath led us in the past,\nIn this free land by Thee our lot is cast;\nBe Thou our Ruler, Guardian, Guide and Stay,\nThy Word our law, Thy paths our chosen way."},
+      {type:"verse",num:3,lines:"Refresh Thy people on their toilsome way,\nLead us from night to never-ending day;\nFill all our lives with love and grace divine,\nAnd glory, laud, and praise be ever Thine."}
+    ]
+  },
+  {
+    id:15, title:"Great Is Thy Faithfulness", author:"Thomas O. Chisholm", year:1923,
+    ref:["Lamentations 3:22-23","Numbers 23:19","James 1:17"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Great is Thy faithfulness, O God my Father,\nThere is no shadow of turning with Thee;\nThou changest not, Thy compassions, they fail not,\nAs Thou hast been Thou forever wilt be."},
+      {type:"chorus",num:0,lines:"Great is Thy faithfulness! Great is Thy faithfulness!\nMorning by morning new mercies I see;\nAll I have needed Thy hand hath provided—\nGreat is Thy faithfulness, Lord, unto me!"},
+      {type:"verse",num:2,lines:"Summer and winter, and springtime and harvest,\nSun, moon and stars in their courses above,\nJoin with all nature in manifold witness\nTo Thy great faithfulness, mercy and love."},
+      {type:"verse",num:3,lines:"Pardon for sin and a peace that endureth,\nThine own dear presence to cheer and to guide;\nStrength for today and bright hope for tomorrow,\nBlessings all mine, with ten thousand beside!"}
+    ]
+  },
+  {
+    id:16, title:"Holy Holy Holy", author:"Reginald Heber", year:1826,
+    ref:["Revelation 4:8","Isaiah 6:3","1 Peter 1:15-16"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Holy, Holy, Holy! Lord God Almighty!\nEarly in the morning our song shall rise to Thee;\nHoly, Holy, Holy! Merciful and Mighty!\nGod in three Persons, blessed Trinity!"},
+      {type:"verse",num:2,lines:"Holy, Holy, Holy! All the saints adore Thee,\nCasting down their golden crowns around the glassy sea;\nCherubim and seraphim falling down before Thee,\nWho wert, and art, and evermore shalt be."},
+      {type:"verse",num:3,lines:"Holy, Holy, Holy! Though the darkness hide Thee,\nThough the eye of sinful man Thy glory may not see,\nOnly Thou art holy; there is none beside Thee,\nPerfect in pow'r, in love, and purity."},
+      {type:"verse",num:4,lines:"Holy, Holy, Holy! Lord God Almighty!\nAll Thy works shall praise Thy Name in earth and sky and sea;\nHoly, Holy, Holy! Merciful and Mighty!\nGod in three Persons, blessed Trinity!"}
+    ]
+  },
+  {
+    id:17, title:"How Great Thou Art", author:"Carl Gustav Boberg (tr. Stuart Hine)", year:1885,
+    ref:["Psalm 8:1-9","Psalm 19:1","Romans 11:33"],
+    stanzas:[
+      {type:"verse",num:1,lines:"O Lord my God, when I in awesome wonder\nConsider all the worlds Thy hands have made,\nI see the stars, I hear the rolling thunder,\nThy power throughout the universe displayed."},
+      {type:"chorus",num:0,lines:"Then sings my soul, my Saviour God, to Thee:\nHow great Thou art, how great Thou art!\nThen sings my soul, my Saviour God, to Thee:\nHow great Thou art, how great Thou art!"},
+      {type:"verse",num:2,lines:"When through the woods and forest glades I wander,\nAnd hear the birds sing sweetly in the trees,\nWhen I look down from lofty mountain grandeur\nAnd hear the brook and feel the gentle breeze."},
+      {type:"verse",num:3,lines:"And when I think that God, His Son not sparing,\nSent Him to die, I scarce can take it in;\nThat on the Cross, my burden gladly bearing,\nHe bled and died to take away my sin."},
+      {type:"verse",num:4,lines:"When Christ shall come with shout of acclamation\nAnd take me home, what joy shall fill my heart!\nThen I shall bow in humble adoration,\nAnd there proclaim: My God, how great Thou art!"}
+    ]
+  },
+  {
+    id:18, title:"I Need Thee Every Hour", author:"Annie S. Hawks", year:1872,
+    ref:["John 15:5","2 Corinthians 12:9","Psalm 73:25"],
+    stanzas:[
+      {type:"verse",num:1,lines:"I need Thee every hour, most gracious Lord;\nNo tender voice like Thine can peace afford."},
+      {type:"chorus",num:0,lines:"I need Thee, O I need Thee;\nEvery hour I need Thee;\nO bless me now, my Saviour,\nI come to Thee."},
+      {type:"verse",num:2,lines:"I need Thee every hour; stay Thou nearby;\nTemptations lose their power when Thou art nigh."},
+      {type:"verse",num:3,lines:"I need Thee every hour, in joy or pain;\nCome quickly and abide, or life is vain."},
+      {type:"verse",num:4,lines:"I need Thee every hour; teach me Thy will;\nAnd Thy rich promises in me fulfil."}
+    ]
+  },
+  {
+    id:19, title:"Immortal, Invisible, God Only Wise", author:"Walter Chalmers Smith", year:1867,
+    ref:["1 Timothy 1:17","Psalm 104:2","Romans 16:27"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Immortal, invisible, God only wise,\nIn light inaccessible hid from our eyes,\nMost blessèd, most glorious, the Ancient of Days,\nAlmighty, victorious, Thy great name we praise."},
+      {type:"verse",num:2,lines:"Unresting, unhasting, and silent as light,\nNor wanting, nor wasting, Thou rulest in might;\nThy justice, like mountains, high soaring above\nThy clouds, which are fountains of goodness and love."},
+      {type:"verse",num:3,lines:"To all, life Thou givest—to both great and small;\nIn all life Thou livest, the true life of all;\nWe blossom and flourish as leaves on the tree,\nAnd wither and perish—but naught changeth Thee."},
+      {type:"verse",num:4,lines:"Great Father of glory, pure Father of light,\nThine angels adore Thee, all veiling their sight;\nAll praise we would render: O help us to see\n'Tis only the splendour of light hideth Thee!"}
+    ]
+  },
+  {
+    id:20, title:"It Is Well with My Soul", author:"Horatio G. Spafford", year:1873,
+    ref:["John 14:27","Isaiah 26:3","Philippians 4:7"],
+    stanzas:[
+      {type:"verse",num:1,lines:"When peace like a river attendeth my way,\nWhen sorrows like sea billows roll;\nWhatever my lot, Thou hast taught me to say,\nIt is well, it is well with my soul."},
+      {type:"chorus",num:0,lines:"It is well, with my soul,\nIt is well, it is well with my soul."},
+      {type:"verse",num:2,lines:"Though Satan should buffet, though trials should come,\nLet this blest assurance control,\nThat Christ has regarded my helpless estate,\nAnd hath shed His own blood for my soul."},
+      {type:"verse",num:3,lines:"My sin, oh, the bliss of this glorious thought!\nMy sin, not in part but the whole,\nIs nailed to the cross, and I bear it no more,\nPraise the Lord, praise the Lord, O my soul!"},
+      {type:"verse",num:4,lines:"And Lord, haste the day when my faith shall be sight,\nThe clouds be rolled back as a scroll;\nThe trump shall resound, and the Lord shall descend,\nEven so, it is well with my soul."}
+    ]
+  },
+  {
+    id:21, title:"Jesus Loves Me", author:"Anna B. Warner", year:1859,
+    ref:["John 3:16","Romans 8:38-39","1 John 4:19"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Jesus loves me! This I know,\nFor the Bible tells me so;\nLittle ones to Him belong;\nThey are weak, but He is strong."},
+      {type:"chorus",num:0,lines:"Yes, Jesus loves me!\nYes, Jesus loves me!\nYes, Jesus loves me!\nThe Bible tells me so."},
+      {type:"verse",num:2,lines:"Jesus loves me! He who died\nHeaven's gate to open wide;\nHe will wash away my sin,\nLet His little child come in."},
+      {type:"verse",num:3,lines:"Jesus loves me! Loves me still,\nThough I'm very weak and ill;\nFrom His shining throne on high\nComes to watch me where I lie."},
+      {type:"verse",num:4,lines:"Jesus loves me! He will stay\nClose beside me all the way;\nIf I love Him, when I die\nHe will take me home on high."}
+    ]
+  },
+  {
+    id:22, title:"Joy to the World", author:"Isaac Watts", year:1719,
+    ref:["Psalm 98:4-9","Luke 2:10-11","Isaiah 9:6"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Joy to the world! The Lord is come;\nLet earth receive her King;\nLet every heart prepare Him room,\nAnd heaven and nature sing,\nAnd heaven and nature sing,\nAnd heaven, and heaven, and nature sing."},
+      {type:"verse",num:2,lines:"Joy to the world! The Saviour reigns;\nLet men their songs employ;\nWhile fields and floods, rocks, hills and plains\nRepeat the sounding joy,\nRepeat the sounding joy,\nRepeat, repeat, the sounding joy."},
+      {type:"verse",num:3,lines:"No more let sins and sorrows grow,\nNor thorns infest the ground;\nHe comes to make His blessings flow\nFar as the curse is found,\nFar as the curse is found,\nFar as, far as, the curse is found."},
+      {type:"verse",num:4,lines:"He rules the world with truth and grace,\nAnd makes the nations prove\nThe glories of His righteousness,\nAnd wonders of His love,\nAnd wonders of His love,\nAnd wonders, wonders, of His love."}
+    ]
+  },
+  {
+    id:23, title:"Just As I Am", author:"Charlotte Elliott", year:1835,
+    ref:["John 6:37","Revelation 22:17","Isaiah 1:18"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Just as I am, without one plea,\nBut that Thy blood was shed for me,\nAnd that Thou bidd'st me come to Thee,\nO Lamb of God, I come, I come."},
+      {type:"verse",num:2,lines:"Just as I am, and waiting not\nTo rid my soul of one dark blot,\nTo Thee whose blood can cleanse each spot,\nO Lamb of God, I come, I come."},
+      {type:"verse",num:3,lines:"Just as I am, though tossed about\nWith many a conflict, many a doubt,\nFightings and fears within, without,\nO Lamb of God, I come, I come."},
+      {type:"verse",num:4,lines:"Just as I am, Thou wilt receive,\nWilt welcome, pardon, cleanse, relieve;\nBecause Thy promise I believe,\nO Lamb of God, I come, I come."}
+    ]
+  },
+  {
+    id:24, title:"King of Kings, Majesty", author:"Jarrod Cooper", year:1996,
+    ref:["1 Timothy 6:15","Revelation 17:14","Psalm 72:19"],
+    stanzas:[
+      {type:"verse",num:1,lines:"King of kings, Majesty,\nGod of heaven living in me,\nGentle Saviour, closest friend,\nStrong Deliverer, beginning and end."},
+      {type:"chorus",num:0,lines:"All within me cries out to praise You.\nKing of kings, Majesty.\nKing of kings, Majesty."},
+      {type:"verse",num:2,lines:"Lord of lords, gracious Son,\nFather's glory, Heaven's own,\nPoint of all history,\nGlorious One is He."}
+    ]
+  },
+  {
+    id:25, title:"Lead, Kindly Light", author:"John Henry Newman", year:1833,
+    ref:["Psalm 27:1","John 8:12","Psalm 119:105"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Lead, kindly Light, amid the encircling gloom;\nLead Thou me on!\nThe night is dark, and I am far from home;\nLead Thou me on!\nKeep Thou my feet; I do not ask to see\nThe distant scene—one step enough for me."},
+      {type:"verse",num:2,lines:"I was not ever thus, nor pray'd that Thou\nShouldst lead me on;\nI loved to choose and see my path; but now\nLead Thou me on!\nI loved the garish day, and, spite of fears,\nPride ruled my will: remember not past years."},
+      {type:"verse",num:3,lines:"So long Thy power hath blest me, sure it still\nWill lead me on,\nO'er moor and fen, o'er crag and torrent, till\nThe night is gone;\nAnd with the morn those angel faces smile\nWhich I have loved long since, and lost awhile."}
+    ]
+  },
+  {
+    id:26, title:"Lord of All Hopefulness", author:"Jan Struther", year:1931,
+    ref:["Numbers 6:24-26","Isaiah 40:31","Philippians 4:19"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Lord of all hopefulness, Lord of all joy,\nWhose trust, ever childlike, no cares could destroy,\nBe there at our waking, and give us, we pray,\nYour bliss in our hearts, Lord, at the break of the day."},
+      {type:"verse",num:2,lines:"Lord of all eagerness, Lord of all faith,\nWhose strong hands were skilled at the plane and the lathe,\nBe there at our labours, and give us, we pray,\nYour strength in our hearts, Lord, at the noon of the day."},
+      {type:"verse",num:3,lines:"Lord of all gentleness, Lord of all calm,\nWhose voice is contentment, whose presence is balm,\nBe there at our sleeping, and give us, we pray,\nYour peace in our hearts, Lord, at the end of the day."}
+    ]
+  },
+  {
+    id:27, title:"Morning Has Broken", author:"Eleanor Farjeon", year:1931,
+    ref:["Genesis 1:1","Psalm 118:24","Lamentations 3:22-23"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Morning has broken like the first morning,\nBlackbird has spoken like the first bird.\nPraise for the singing! Praise for the morning!\nPraise for them, springing fresh from the Word!"},
+      {type:"verse",num:2,lines:"Sweet the rain's new fall sunlit from heaven,\nLike the first dewfall on the first grass.\nPraise for the sweetness of the wet garden,\nSprung in completeness where His feet pass."},
+      {type:"verse",num:3,lines:"Mine is the sunlight! Mine is the morning\nBorn of the one light Eden saw play!\nPraise with elation, praise every morning,\nGod's re-creation of the new day!"}
+    ]
+  },
+  {
+    id:28, title:"Nearer, My God, to Thee", author:"Sarah F. Adams", year:1841,
+    ref:["Genesis 28:11-22","Psalm 27:4","James 4:8"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Nearer, my God, to Thee, nearer to Thee!\nE'en though it be a cross that raiseth me,\nStill all my song shall be, nearer, my God, to Thee!"},
+      {type:"chorus",num:0,lines:"Nearer, my God, to Thee,\nNearer to Thee!"},
+      {type:"verse",num:2,lines:"Though like the wanderer, the sun gone down,\nDarkness be over me, my rest a stone,\nYet in my dreams I'd be, nearer, my God, to Thee!"},
+      {type:"verse",num:3,lines:"There let the way appear, steps unto heaven;\nAll that Thou sendest me, in mercy given;\nAngels to beckon me, nearer, my God, to Thee!"},
+      {type:"verse",num:4,lines:"Then, with my waking thoughts bright with Thy praise,\nOut of my stony griefs Bethel I'll raise;\nSo by my woes to be, nearer, my God, to Thee!"}
+    ]
+  },
+  {
+    id:29, title:"Now Thank We All Our God", author:"Martin Rinkart (tr. Catherine Winkworth)", year:1636,
+    ref:["Sirach 50:22-24","Psalm 100","1 Thessalonians 5:18"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Now thank we all our God,\nWith heart and hands and voices,\nWho wondrous things has done,\nIn whom His world rejoices;\nWho from our mothers' arms\nHas blessed us on our way\nWith countless gifts of love,\nAnd still is ours today."},
+      {type:"verse",num:2,lines:"O may this bounteous God\nThrough all our life be near us,\nWith ever joyful hearts\nAnd blessed peace to cheer us;\nAnd keep us in His grace,\nAnd guide us when perplexed;\nAnd free us from all ills\nIn this world and the next."},
+      {type:"verse",num:3,lines:"All praise and thanks to God\nThe Father now be given;\nThe Son and Him who reigns\nWith them in highest heaven;\nThe one eternal God,\nWhom earth and heaven adore;\nFor thus it was, is now,\nAnd shall be evermore."}
+    ]
+  },
+  {
+    id:30, title:"O Come, All Ye Faithful", author:"John Francis Wade", year:1751,
+    ref:["Luke 2:15-16","Matthew 2:1-2","Isaiah 9:6"],
+    stanzas:[
+      {type:"verse",num:1,lines:"O come, all ye faithful, joyful and triumphant!\nO come ye, O come ye to Bethlehem;\nCome and behold Him born the King of Angels:"},
+      {type:"chorus",num:0,lines:"O come, let us adore Him,\nO come, let us adore Him,\nO come, let us adore Him,\nChrist the Lord!"},
+      {type:"verse",num:2,lines:"God of God, Light of Light,\nLo, He abhors not the Virgin's womb;\nVery God, begotten not created:"},
+      {type:"verse",num:3,lines:"Sing, all ye citizens of heav'n above;\nGlory to God, glory in the highest:"},
+      {type:"verse",num:4,lines:"Yea, Lord, we greet Thee, born this happy morning;\nJesu, to Thee be glory given;\nWord of the Father, now in flesh appearing:"}
+    ]
+  },
+  {
+    id:31, title:"O God, Our Help in Ages Past", author:"Isaac Watts", year:1719,
+    ref:["Psalm 90:1-2","Deuteronomy 33:27","Isaiah 26:4"],
+    stanzas:[
+      {type:"verse",num:1,lines:"O God, our help in ages past,\nOur hope for years to come,\nOur shelter from the stormy blast,\nAnd our eternal home!"},
+      {type:"verse",num:2,lines:"Under the shadow of Thy throne\nThy saints have dwelt secure;\nSufficient is Thine arm alone,\nAnd our defence is sure."},
+      {type:"verse",num:3,lines:"A thousand ages in Thy sight\nAre like an evening gone;\nShort as the watch that ends the night\nBefore the rising sun."},
+      {type:"verse",num:4,lines:"Time, like an ever-rolling stream,\nBears all its sons away;\nThey fly, forgotten, as a dream\nDies at the opening day."},
+      {type:"verse",num:5,lines:"O God, our help in ages past,\nOur hope for years to come,\nBe Thou our guard while troubles last,\nAnd our eternal home."}
+    ]
+  },
+  {
+    id:32, title:"O Sacred Head, Now Wounded", author:"Bernard of Clairvaux (tr. Paul Gerhardt)", year:1153,
+    ref:["Isaiah 53:4-5","Psalm 22:6-7","Galatians 2:20"],
+    stanzas:[
+      {type:"verse",num:1,lines:"O sacred Head, now wounded,\nWith grief and shame weighed down,\nNow scornfully surrounded\nWith thorns, Thine only crown;\nO sacred Head, what glory,\nWhat bliss till now was Thine!\nYet, though despised and gory,\nI joy to call Thee mine."},
+      {type:"verse",num:2,lines:"What Thou, my Lord, hast suffered,\nWas all for sinners' gain;\nMine, mine was the transgression,\nBut Thine the deadly pain.\nLo, here I fall, my Saviour!\n'Tis I deserve Thy place;\nLook on me with Thy favour,\nVouchsafe to me Thy grace."},
+      {type:"verse",num:3,lines:"What language shall I borrow\nTo thank Thee, dearest Friend,\nFor this Thy dying sorrow,\nThy pity without end?\nO make me Thine forever;\nAnd should I fainting be,\nLord, let me never, never\nOutlive my love to Thee!"}
+    ]
+  },
+  {
+    id:33, title:"O Worship the King", author:"Robert Grant", year:1833,
+    ref:["Psalm 104","Psalm 29:2","Revelation 4:11"],
+    stanzas:[
+      {type:"verse",num:1,lines:"O worship the King all glorious above,\nO gratefully sing His power and His love;\nOur Shield and Defender, the Ancient of Days,\nPavilioned in splendour and girded with praise."},
+      {type:"verse",num:2,lines:"O tell of His might, O sing of His grace,\nWhose robe is the light, whose canopy space;\nHis chariots of wrath the deep thunderclouds form,\nAnd dark is His path on the wings of the storm."},
+      {type:"verse",num:3,lines:"Frail children of dust, and feeble as frail,\nIn Thee do we trust, nor find Thee to fail;\nThy mercies how tender, how firm to the end,\nOur Maker, Defender, Redeemer, and Friend."}
+    ]
+  },
+  {
+    id:34, title:"Praise, My Soul, the King of Heaven", author:"Henry F. Lyte", year:1834,
+    ref:["Psalm 103","Isaiah 40:11","Ephesians 1:6"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Praise, my soul, the King of Heaven;\nTo His feet thy tribute bring.\nRansomed, healed, restored, forgiven,\nEvermore His praises sing:\nAlleluia! Alleluia!\nPraise the everlasting King."},
+      {type:"verse",num:2,lines:"Praise Him for His grace and favour\nTo our fathers in distress;\nPraise Him, still the same as ever,\nSlow to chide and swift to bless:\nAlleluia! Alleluia!\nGlorious in His faithfulness."},
+      {type:"verse",num:3,lines:"Father-like He tends and spares us;\nWell our feeble frame He knows;\nIn His hands He gently bears us,\nRescues us from all our foes.\nAlleluia! Alleluia!\nWidely yet His mercy flows."},
+      {type:"verse",num:4,lines:"Frail as summer's flower we flourish,\nBlows the wind and it is gone;\nBut while mortals rise and perish\nGod endures unchanging on.\nAlleluia! Alleluia!\nPraise the High Eternal One!"}
+    ]
+  },
+  {
+    id:35, title:"Rejoice, the Lord Is King", author:"Charles Wesley", year:1746,
+    ref:["Philippians 4:4","Acts 2:36","Revelation 11:15"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Rejoice, the Lord is King!\nYour Lord and King adore;\nMortals, give thanks and sing,\nAnd triumph evermore."},
+      {type:"chorus",num:0,lines:"Lift up your heart, lift up your voice!\nRejoice, again I say, rejoice!"},
+      {type:"verse",num:2,lines:"The Lord, our Saviour, reigns,\nThe God of truth and love;\nWhen He had purged our stains\nHe took His seat above."},
+      {type:"verse",num:3,lines:"His kingdom cannot fail,\nHe rules o'er earth and heaven;\nThe keys of death and hell\nAre to our Jesus given."},
+      {type:"verse",num:4,lines:"He sits at God's right hand\nTill all His foes submit,\nAnd bow to His command,\nAnd fall beneath His feet."}
+    ]
+  },
+  {
+    id:36, title:"Rock of Ages", author:"Augustus M. Toplady", year:1776,
+    ref:["Exodus 17:6","1 Corinthians 10:4","Titus 3:5"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Rock of Ages, cleft for me,\nLet me hide myself in Thee;\nLet the water and the blood,\nFrom Thy wounded side which flowed,\nBe of sin the double cure,\nSave from wrath and make me pure."},
+      {type:"verse",num:2,lines:"Not the labour of my hands\nCan fulfil Thy law's demands;\nCould my zeal no respite know,\nCould my tears forever flow,\nAll for sin could not atone;\nThou must save, and Thou alone."},
+      {type:"verse",num:3,lines:"Nothing in my hand I bring,\nSimply to Thy cross I cling;\nNaked, come to Thee for dress;\nHelpless, look to Thee for grace;\nFoul, I to the fountain fly;\nWash me, Saviour, or I die."},
+      {type:"verse",num:4,lines:"While I draw this fleeting breath,\nWhen mine eyes shall close in death,\nWhen I rise to worlds unknown,\nAnd behold Thee on Thy throne,\nRock of Ages, cleft for me,\nLet me hide myself in Thee."}
+    ]
+  },
+  {
+    id:37, title:"Saviour, Like a Shepherd Lead Us", author:"Dorothy A. Thrupp", year:1836,
+    ref:["Psalm 23","John 10:11","Isaiah 40:11"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Saviour, like a shepherd lead us,\nMuch we need Thy tender care;\nIn Thy pleasant pastures feed us,\nFor our use Thy folds prepare.\nBlessed Jesus, blessed Jesus!\nThou hast bought us, Thine we are."},
+      {type:"verse",num:2,lines:"We are Thine, do Thou befriend us,\nBe the guardian of our way;\nKeep Thy flock, from sin defend us,\nSeek us when we go astray.\nBlessed Jesus, blessed Jesus!\nHear, O hear us when we pray."},
+      {type:"verse",num:3,lines:"Thou hast promised to receive us,\nPoor and sinful though we be;\nThou hast mercy to relieve us,\nGrace to cleanse and power to free.\nBlessed Jesus, blessed Jesus!\nEarly let us turn to Thee."}
+    ]
+  },
+  {
+    id:38, title:"Silent Night", author:"Joseph Mohr", year:1816,
+    ref:["Luke 2:7-14","Isaiah 9:6","Matthew 1:23"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Silent night, holy night,\nAll is calm, all is bright\nRound yon virgin mother and child.\nHoly infant so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace."},
+      {type:"verse",num:2,lines:"Silent night, holy night,\nShepherds quake at the sight;\nGlories stream from heaven afar,\nHeavenly hosts sing Alleluia!\nChrist the Saviour is born,\nChrist the Saviour is born!"},
+      {type:"verse",num:3,lines:"Silent night, holy night,\nSon of God, love's pure light;\nRadiant beams from Thy holy face\nWith the dawn of redeeming grace,\nJesus, Lord, at Thy birth,\nJesus, Lord, at Thy birth."}
+    ]
+  },
+  {
+    id:39, title:"Take My Life and Let It Be", author:"Frances R. Havergal", year:1874,
+    ref:["Romans 12:1","Galatians 2:20","1 Corinthians 6:19-20"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Take my life and let it be\nConsecrated, Lord, to Thee;\nTake my moments and my days,\nLet them flow in ceaseless praise."},
+      {type:"verse",num:2,lines:"Take my hands and let them move\nAt the impulse of Thy love;\nTake my feet and let them be\nSwift and beautiful for Thee."},
+      {type:"verse",num:3,lines:"Take my voice and let me sing\nAlways, only, for my King;\nTake my lips and let them be\nFilled with messages from Thee."},
+      {type:"verse",num:4,lines:"Take my silver and my gold;\nNot a mite would I withhold;\nTake my intellect and use\nEvery power as Thou shalt choose."},
+      {type:"verse",num:5,lines:"Take my will and make it Thine;\nIt shall be no longer mine.\nTake my heart, it is Thine own;\nIt shall be Thy royal throne."},
+      {type:"verse",num:6,lines:"Take my love; my Lord, I pour\nAt Thy feet its treasure-store.\nTake myself and I will be\nEver, only, all for Thee."}
+    ]
+  },
+  {
+    id:40, title:"The Church's One Foundation", author:"Samuel J. Stone", year:1866,
+    ref:["1 Corinthians 3:11","Ephesians 5:25-27","Matthew 16:18"],
+    stanzas:[
+      {type:"verse",num:1,lines:"The Church's one foundation\nIs Jesus Christ her Lord;\nShe is His new creation\nBy water and the Word.\nFrom heaven He came and sought her\nTo be His holy bride;\nWith His own blood He bought her\nAnd for her life He died."},
+      {type:"verse",num:2,lines:"Elect from every nation,\nYet one o'er all the earth;\nHer charter of salvation,\nOne Lord, one faith, one birth;\nOne holy Name she blesses,\nPartakes one holy food,\nAnd to one hope she presses,\nWith every grace endued."},
+      {type:"verse",num:3,lines:"'Mid toil and tribulation,\nAnd tumult of her war,\nShe waits the consummation\nOf peace forevermore;\nTill, with the vision glorious,\nHer longing eyes are blest,\nAnd the great Church victorious\nShall be the Church at rest."}
+    ]
+  },
+  {
+    id:41, title:"The Lord's My Shepherd (Psalm 23)", author:"Scottish Psalter", year:1650,
+    ref:["Psalm 23","John 10:11","Ezekiel 34:11"],
+    stanzas:[
+      {type:"verse",num:1,lines:"The Lord's my Shepherd, I'll not want;\nHe makes me down to lie\nIn pastures green; He leadeth me\nThe quiet waters by."},
+      {type:"verse",num:2,lines:"My soul He doth restore again;\nAnd me to walk doth make\nWithin the paths of righteousness,\nEv'n for His own name's sake."},
+      {type:"verse",num:3,lines:"Yea, though I walk in death's dark vale,\nYet will I fear no ill;\nFor Thou art with me, and Thy rod\nAnd staff me comfort still."},
+      {type:"verse",num:4,lines:"My table Thou hast furnishèd\nIn presence of my foes;\nMy head Thou dost with oil anoint,\nAnd my cup overflows."},
+      {type:"verse",num:5,lines:"Goodness and mercy all my life\nShall surely follow me;\nAnd in God's house forevermore\nMy dwelling-place shall be."}
+    ]
+  },
+  {
+    id:42, title:"Thine Is the Glory", author:"Edmond Budry (tr. R. Birch Hoyle)", year:1884,
+    ref:["1 Corinthians 15:55-57","Romans 8:37","Revelation 1:18"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Thine is the glory, Risen, conquering Son;\nEndless is the victory, Thou o'er death hast won;\nAngels in bright raiment rolled the stone away,\nKept the folded grave-clothes, where Thy body lay."},
+      {type:"chorus",num:0,lines:"Thine is the glory, Risen, conquering Son!\nEndless is the victory, Thou o'er death hast won!"},
+      {type:"verse",num:2,lines:"Lo! Jesus meets us, Risen from the tomb;\nLovingly He greets us, scatters fear and gloom;\nLet the Church with gladness hymns of triumph sing;\nFor her Lord now liveth, death hath lost its sting."},
+      {type:"verse",num:3,lines:"No more we doubt Thee, Glorious Prince of life;\nLife is naught without Thee; aid us in our strife;\nMake us more than conquerors, through Thy deathless love;\nBring us safe through Jordan to Thy home above."}
+    ]
+  },
+  {
+    id:43, title:"To God Be the Glory", author:"Fanny Crosby", year:1875,
+    ref:["Romans 11:36","1 Corinthians 1:29-31","Ephesians 3:20-21"],
+    stanzas:[
+      {type:"verse",num:1,lines:"To God be the glory, great things He has taught us,\nGreat things He hath done, and great our rejoicing\nThrough Jesus the Son; but purer, and higher,\nAnd greater will be our wonder, our transport,\nWhen Jesus we see."},
+      {type:"chorus",num:0,lines:"Praise the Lord! Praise the Lord!\nLet the earth hear His voice!\nPraise the Lord! Praise the Lord!\nLet the people rejoice!\nO come to the Father through Jesus the Son\nAnd give Him the glory; great things He hath done."},
+      {type:"verse",num:2,lines:"O perfect redemption, the purchase of blood,\nTo every believer the promise of God;\nThe vilest offender who truly believes,\nThat moment from Jesus a pardon receives."}
+    ]
+  },
+  {
+    id:44, title:"Turn Your Eyes Upon Jesus", author:"Helen H. Lemmel", year:1922,
+    ref:["Hebrews 12:2","2 Corinthians 4:18","John 3:14"],
+    stanzas:[
+      {type:"verse",num:1,lines:"O soul, are you weary and troubled?\nNo light in the darkness you see?\nThere's light for a look at the Saviour,\nAnd life more abundant and free!"},
+      {type:"chorus",num:0,lines:"Turn your eyes upon Jesus,\nLook full in His wonderful face,\nAnd the things of earth will grow strangely dim,\nIn the light of His glory and grace."},
+      {type:"verse",num:2,lines:"Through death into life everlasting\nHe passed, and we follow Him there;\nO'er us sin no more hath dominion—\nFor more than conquerors we are!"},
+      {type:"verse",num:3,lines:"His Word shall not fail you—He promised;\nBelieve Him, and all will be well:\nThen go to a world that is dying,\nHis perfect salvation to tell!"}
+    ]
+  },
+  {
+    id:45, title:"Unto Us a Child Is Born", author:"William Bartholomew (arr.)", year:1741,
+    ref:["Isaiah 9:6","Luke 2:11","John 1:14"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Unto us a Child is born, unto us a Son is given,\nAnd His name shall be called Wonderful, Counsellor,\nThe Mighty God, the Everlasting Father,\nThe Prince of Peace."},
+      {type:"verse",num:2,lines:"For God so loved the world that He gave His only Son,\nThat whoever believes in Him should not perish\nBut have everlasting life, have everlasting life,\nThe Prince of Peace."}
+    ]
+  },
+  {
+    id:46, title:"Veni, Creator Spiritus (Come, Holy Ghost)", author:"Attributed to Rabanus Maurus", year:800,
+    ref:["John 14:16","Acts 2:1-4","Romans 8:26"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Come, Holy Ghost, our souls inspire,\nAnd lighten with celestial fire;\nThou the anointing Spirit art,\nWho dost Thy sevenfold gifts impart."},
+      {type:"verse",num:2,lines:"Thy blessed unction from above\nIs comfort, life, and fire of love;\nEnable with perpetual light\nThe dullness of our blinded sight."},
+      {type:"verse",num:3,lines:"Teach us to know the Father, Son\nAnd Thee, of both, to be but One;\nThat through the ages all along\nThis may be our endless song:"},
+      {type:"verse",num:4,lines:"Praise to Thy eternal merit,\nFather, Son and Holy Spirit.\nAmen."}
+    ]
+  },
+  {
+    id:47, title:"We Plough the Fields and Scatter", author:"Matthias Claudius (tr. Jane Campbell)", year:1782,
+    ref:["Deuteronomy 8:10","Psalm 65:9-13","James 1:17"],
+    stanzas:[
+      {type:"verse",num:1,lines:"We plough the fields and scatter\nThe good seed on the land,\nBut it is fed and watered\nBy God's almighty hand;\nHe sends the snow in winter,\nThe warmth to swell the grain,\nThe breezes and the sunshine,\nAnd soft refreshing rain."},
+      {type:"chorus",num:0,lines:"All good gifts around us\nAre sent from heaven above,\nThen thank the Lord, O thank the Lord\nFor all His love."},
+      {type:"verse",num:2,lines:"He only is the Maker\nOf all things near and far;\nHe paints the wayside flower,\nHe lights the evening star;\nThe winds and waves obey Him,\nBy Him the birds are fed;\nMuch more to us, His children,\nHe gives our daily bread."}
+    ]
+  },
+  {
+    id:48, title:"When I Survey the Wondrous Cross", author:"Isaac Watts", year:1707,
+    ref:["Galatians 6:14","1 Corinthians 2:2","Philippians 3:7-8"],
+    stanzas:[
+      {type:"verse",num:1,lines:"When I survey the wondrous cross\nOn which the Prince of glory died,\nMy richest gain I count but loss,\nAnd pour contempt on all my pride."},
+      {type:"verse",num:2,lines:"Forbid it, Lord, that I should boast,\nSave in the death of Christ my God!\nAll the vain things that charm me most,\nI sacrifice them to His blood."},
+      {type:"verse",num:3,lines:"See from His head, His hands, His feet,\nSorrow and love flow mingled down!\nDid e'er such love and sorrow meet,\nOr thorns compose so rich a crown?"},
+      {type:"verse",num:4,lines:"Were the whole realm of nature mine,\nThat were a present far too small;\nLove so amazing, so divine,\nDemands my soul, my life, my all."}
+    ]
+  },
+  {
+    id:49, title:"Ye Holy Angels Bright", author:"Richard Baxter", year:1672,
+    ref:["Psalm 148:2","Isaiah 6:2-3","Revelation 5:11-12"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Ye holy angels bright,\nWho wait at God's right hand,\nOr through the realms of light\nFly at your Lord's command,\nAssist our song,\nFor else the theme\nToo high doth seem\nFor mortal tongue."},
+      {type:"verse",num:2,lines:"Ye blessed souls at rest,\nWho ran this earthly race\nAnd now, from sin released,\nBehold the Saviour's face,\nGod's praises sound,\nAs in His sight\nWith sweet delight\nYe do abound."},
+      {type:"verse",num:3,lines:"My soul, bear thou thy part,\nTriumph in God above:\nAnd with a well-tuned heart\nSing thou the songs of love!\nLet all thy days\nTill life shall end,\nWhate'er He send,\nBe filled with praise."}
+    ]
+  },
+  {
+    id:50, title:"Zion's King Shall Reign Victorious", author:"Thomas Kelly", year:1804,
+    ref:["Psalm 2:6","Revelation 11:15","Zechariah 14:9"],
+    stanzas:[
+      {type:"verse",num:1,lines:"Zion's King shall reign victorious,\nAll the world shall own His sway;\nShout, ye saints, the prospect glorious,\nHail the bright Millennial day."},
+      {type:"verse",num:2,lines:"See, He comes, the King of glory;\nZion, thy Redeemer comes;\nHark, proclaim the joyful story,\nHark, the sound of heavenly drums."},
+      {type:"verse",num:3,lines:"Let the earth His name confessing\nTo its farthest corners ring;\nNations! crowd to seek the blessing\nFlowing from Immanuel's King."}
+    ]
+  }
+];
+
+/* Sort alphabetically */
+HYMNS.sort((a,b) => a.title.localeCompare(b.title));
+HYMNS.forEach((h,i) => h.num = i + 1);
+
+/* ====================================================
+   BUILD CAROUSEL
+   ==================================================== */
+function buildCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const featured = [...HYMNS].sort(() => Math.random()-0.5).slice(0, 12);
+  const doubled = [...featured, ...featured];
+  track.innerHTML = doubled.map(h => `
+    <div class="carousel-item" onclick="openModal(${h.id})">
+      <div class="carousel-item-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="6" y="0" width="4" height="16" rx="1" fill="currentColor"/>
+          <rect x="0" y="5" width="16" height="4" rx="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="carousel-item-text">
+        <div class="carousel-hymn-number">Hymn No. ${h.num}</div>
+        <div class="carousel-hymn-title">${h.title}</div>
+        <div class="carousel-hymn-meta">${h.author}, ${h.year}</div>
+      </div>
+      <button class="carousel-play-btn" onclick="event.stopPropagation();playHymn(${h.id})">
+        <svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 2l9 5-9 5V2z"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+
+/* ====================================================
+   BUILD TODAY'S HYMN
+   ==================================================== */
+function buildTodaysHymn() {
+  const day = new Date().getDate();
+  const h = HYMNS[day % HYMNS.length];
+  const card = document.getElementById('todaysHymnCard');
+  card.innerHTML = `
+    <div class="todays-hymn-header">
+      <div>
+        <div class="todays-hymn-number">Hymn No. ${h.num} — ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+        <div class="todays-hymn-title">${h.title}</div>
+        <div class="todays-hymn-author">${h.author} &nbsp;·&nbsp; ${h.year}</div>
+      </div>
+      <button class="todays-audio-btn" onclick="playHymn(${h.id})">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 3l10 5-10 5V3z"/></svg>
+        Play Hymn
+      </button>
+    </div>
+    <div class="todays-hymn-body">
+      <div class="hymn-stanzas">
+        ${renderStanzas(h.stanzas)}
+      </div>
+      ${renderRefs(h.ref)}
+    </div>
+  `;
+}
+
+function renderStanzas(stanzas) {
+  return stanzas.map(s => {
+    if (s.type === 'chorus') {
+      return `<div class="hymn-stanza hymn-chorus">
+        <div class="stanza-num">Refrain / Chorus</div>
+        <div class="stanza-lines">${s.lines}</div>
+      </div>`;
+    }
+    return `<div class="hymn-stanza">
+      <div class="stanza-num">Stanza ${s.num}</div>
+      <div class="stanza-lines">${s.lines}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderRefs(refs) {
+  if (!refs || !refs.length) return '';
+  return `<div class="hymn-reference">
+    <span class="ref-label">Scripture</span>
+    <div class="ref-tags">${refs.map(r => `<span class="ref-tag">${r}</span>`).join('')}</div>
+  </div>`;
+}
+
+/* ====================================================
+   HYMN LIBRARY
+   ==================================================== */
+function buildAlphaFilter() {
+  const div = document.getElementById('alphaFilter');
+  const letters = [...new Set(HYMNS.map(h => h.title[0].toUpperCase()))].sort();
+  div.innerHTML = `<button class="alpha-btn all-btn active" onclick="setAlpha('ALL',this)">All</button>` +
+    letters.map(l => `<button class="alpha-btn" onclick="setAlpha('${l}',this)">${l}</button>`).join('');
+}
+
+let currentAlpha = 'ALL';
+let currentSearch = '';
+
+function setAlpha(letter, btn) {
+  currentAlpha = letter;
+  document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterHymns();
+}
+
+function filterHymns() {
+  currentSearch = document.getElementById('searchInput').value.toLowerCase();
+  const grid = document.getElementById('hymnGrid');
+  const filtered = HYMNS.filter(h => {
+    const matchAlpha = currentAlpha === 'ALL' || h.title[0].toUpperCase() === currentAlpha;
+    const matchSearch = !currentSearch ||
+      h.title.toLowerCase().includes(currentSearch) ||
+      h.author.toLowerCase().includes(currentSearch) ||
+      String(h.year).includes(currentSearch) ||
+      (h.ref && h.ref.some(r => r.toLowerCase().includes(currentSearch)));
+    return matchAlpha && matchSearch;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="no-results">No hymns found. Try a different search.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(h => `
+    <div class="hymn-card" onclick="openModal(${h.id})">
+      <div class="hymn-card-num">No. ${h.num}</div>
+      <div class="hymn-card-info">
+        <div class="hymn-card-title">${h.title}</div>
+        <div class="hymn-card-author">${h.author}, ${h.year}</div>
+      </div>
+      <svg class="hymn-card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 8h10M9 4l4 4-4 4"/>
+      </svg>
+    </div>
+  `).join('');
+}
+
+/* ====================================================
+   MODAL
+   ==================================================== */
+function openModal(id) {
+  const h = HYMNS.find(x => x.id === id);
+  if (!h) return;
+  document.getElementById('modalHeader').innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="todays-hymn-number">Hymn No. ${h.num}</div>
+    <div class="todays-hymn-title">${h.title}</div>
+    <div class="todays-hymn-author">${h.author} &nbsp;·&nbsp; ${h.year}</div>
+  `;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="hymn-stanzas">${renderStanzas(h.stanzas)}</div>
+    ${renderRefs(h.ref)}
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(201,168,76,0.2)">
+      <button class="todays-audio-btn" onclick="playHymn(${h.id})" style="margin:0">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 3l10 5-10 5V3z"/></svg>
+        Play This Hymn
+      </button>
+    </div>
+  `;
+  document.getElementById('hymnModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('hymnModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBg(e) {
+  if (e.target === document.getElementById('hymnModal')) closeModal();
+}
+
+/* ====================================================
+   AUDIO PLAYER (simulated)
+   ==================================================== */
+let audioPlaying = false;
+let audioTimer = null;
+let currentHymnId = null;
+
+function playHymn(id) {
+  const h = HYMNS.find(x => x.id === id);
+  if (!h) return;
+  currentHymnId = id;
+  document.getElementById('audioTitle').textContent = h.title;
+  document.getElementById('audioMeta').textContent = `${h.author}, ${h.year}`;
+  const bar = document.getElementById('audioBar');
+  bar.style.animation = 'none';
+  void bar.offsetWidth;
+  bar.style.width = '0%';
+  bar.style.animation = '';
+  audioPlaying = true;
+  updatePlayIcon();
+  document.getElementById('audioToast').classList.add('show');
+}
+
+function toggleAudio() {
+  audioPlaying = !audioPlaying;
+  const bar = document.getElementById('audioBar');
+  bar.style.animationPlayState = audioPlaying ? 'running' : 'paused';
+  updatePlayIcon();
+}
+
+function updatePlayIcon() {
+  document.getElementById('playIcon').innerHTML = audioPlaying
+    ? '<path d="M3 2h3v10H3V2zm7 0h3v10h-3V2z"/>'
+    : '<path d="M3 2l9 5-9 5V2z"/>';
+}
+
+function seekAudio(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+  document.getElementById('audioBar').style.width = pct + '%';
+}
+
+function closeAudio() {
+  document.getElementById('audioToast').classList.remove('show');
+  audioPlaying = false;
+}
+
+/* ====================================================
+   NAV & HAMBURGER
+   ==================================================== */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+document.getElementById('hamburger').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+function closeMobile() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ====================================================
+   SUBSCRIBE
+   ==================================================== */
+function handleSubscribe(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Subscribed ✓';
+  btn.style.background = '#4caf50';
+  setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; }, 3000);
+  return false;
+}
+
+/* ====================================================
+   KEYBOARD
+   ==================================================== */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ====================================================
+   INIT
+   ==================================================== */
+buildCarousel();
+buildTodaysHymn();
+buildAlphaFilter();
+filterHymns();
+</script>
+</body>
+</html>

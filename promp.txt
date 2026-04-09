@@ -1,0 +1,17 @@
+Build me a Daily Christian Hymn Web application using HTML, CSS and JAVA SCRIPT that is fully optimized for mobile, tablets and desktop. It should contain the complete Ancient and Modern Hymn with their stanza arranged in Alphabetical order, use bible references where applicable. 
+
+
+
+HOMEPAGE FEATURES
+
+1.	Menu bar that contains hymn library, todays hymn, subscribe and about
+2.	A Hero Section that displays random Hymns that scroll from right to left with the following captions:
+a. Hymn Title
+b. Author/Composer and the year
+c. Add a background picture of a church.  
+d. Include audio option with a play button
+
+3.	Add Hymn library using grid 
+4.	Filter by categories eg Worship, Praise, Thanksgiving.
+5.	Add Footer
+

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Christian Hymns</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #87CEEB, #ffffff);
+}
+header {
+  background: #1e3a8a;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+.hero {
+  text-align: center;
+  padding: 40px;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') center/cover;
+  color: white;
+}
+.section {
+  padding: 20px;
+}
+.hymn-card {
+  background: white;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+#scrolling {
+  white-space: nowrap;
+  overflow: hidden;
+}
+#scrolling span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 20s linear infinite;
+}
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+input {
+  padding: 10px;
+  width: 100%;
+  margin: 10px 0;
+}
+footer {
+  background: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+</head>
+<body>
+<header>
+<h2>Daily Hymn</h2>
+<nav>
+<a href="#">Home</a>
+<a href="#library">Hymn Library</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Hymn of the Day</h1>
+<h2 id="daily-title"></h2>
+<p id="daily-author"></p>
+<button onclick="playAudio()">Play Hymn</button>
+</div>
+
+<div id="scrolling"><span id="random-hymn"></span></div>
+
+<div class="section" id="library">
+<h2>Hymn Library</h2>
+<input type="text" id="search" placeholder="Search hymn..." onkeyup="searchHymn()">
+<div id="hymn-list"></div>
+</div>
+
+<footer>
+<p>Contact: +2347038445073</p>
+</footer>
+
+<script>
+const hymns = [
+{
+ title: "Amazing Grace",
+ author: "John Newton",
+ year: 1772,
+ category: "Praise",
+ lyrics: "Amazing grace! How sweet the sound...",
+ background: "Written by John Newton after his conversion.",
+ reflection: "God's grace saves and restores us.",
+ scripture: "Ephesians 2:8"
+},
+{
+ title: "Blessed Assurance",
+ author: "Fanny Crosby",
+ year: 1873,
+ category: "Worship",
+ lyrics: "Blessed assurance, Jesus is mine...",
+ background: "Fanny Crosby wrote this hymn about assurance in Christ.",
+ reflection: "Confidence in salvation brings peace.",
+ scripture: "Hebrews 10:22"
+}
+];
+
+function displayHymns(list) {
+ const container = document.getElementById('hymn-list');
+ container.innerHTML = '';
+ list.forEach(h => {
+   container.innerHTML += `
+   <div class="hymn-card">
+   <h3>${h.title}</h3>
+   <p><b>Author:</b> ${h.author}</p>
+   <p><b>Year:</b> ${h.year}</p>
+   <p>${h.background}</p>
+   <button onclick="viewHymn('${h.title}')">View</button>
+   </div>`;
+ });
+}
+
+function viewHymn(title) {
+ const hymn = hymns.find(h => h.title === title);
+ alert(`${hymn.title}\n\n${hymn.lyrics}\n\nReflection: ${hymn.reflection}\nScripture: ${hymn.scripture}`);
+}
+
+function searchHymn() {
+ const val = document.getElementById('search').value.toLowerCase();
+ const filtered = hymns.filter(h => h.title.toLowerCase().includes(val));
+ displayHymns(filtered);
+}
+
+function dailyHymn() {
+ const hymn = hymns[Math.floor(Math.random() * hymns.length)];
+ document.getElementById('daily-title').innerText = hymn.title;
+ document.getElementById('daily-author').innerText = hymn.author;
+}
+
+function randomScroll() {
+ const hymn = hymns[Math.floor(Math.random() * hymns.length)];
+ document.getElementById('random-hymn').innerText = hymn.title + " - " + hymn.author;
+}
+
+function playAudio() {
+ const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+ audio.play();
+}
+
+// Alphabetical sort
+hymns.sort((a,b)=> a.title.localeCompare(b.title));
+
+displayHymns(hymns);
+dailyHymn();
+randomScroll();
+</script>
+</body>
+</html>
